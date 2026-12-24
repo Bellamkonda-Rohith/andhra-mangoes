@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Build Your Mango Crate — Suvarna Orchards</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#beffdc",
+            "on-primary": "#ffffff",
+            "on-error-container": "#520c00",
+            "secondary": "#8d5900",
+            "surface-container-low": "#fdf9f0",
+            "error-container": "#f95630",
+            "tertiary-dim": "#256348",
+            "on-secondary-container": "#663f00",
+            "on-primary-container": "#5a0316",
+            "primary-fixed": "#ff838c",
+            "on-tertiary": "#ffffff",
+            "surface-bright": "#fffbff",
+            "on-background": "#393833",
+            "error": "#be2d06",
+            "secondary-container": "#ffc885",
+            "surface-container-lowest": "#ffffff",
+            "on-surface-variant": "#66645e",
+            "surface-variant": "#ece8de",
+            "inverse-on-surface": "#9f9d96",
+            "background": "#fffbff",
+            "tertiary": "#336f54",
+            "surface-tint": "#a9414c",
+            "surface-container-highest": "#ece8de",
+            "surface-container": "#f7f3ea",
+            "secondary-fixed": "#ffc885",
+            "inverse-surface": "#0f0e0a",
+            "error-dim": "#b92902",
+            "inverse-primary": "#ff838c",
+            "on-tertiary-container": "#27654a",
+            "outline-variant": "#bcb9b2",
+            "secondary-dim": "#7d4e00",
+            "primary-dim": "#9a3541",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#b1f0ce",
+            "surface": "#fffbff",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#670e1e",
+            "surface-dim": "#e6e2d8",
+            "on-tertiary-fixed": "#105239",
+            "secondary-fixed-dim": "#ffb554",
+            "primary-container": "#ff838c",
+            "tertiary-fixed": "#beffdc",
+            "on-tertiary-fixed-variant": "#336f54",
+            "on-surface": "#393833",
+            "on-secondary-fixed-variant": "#724700",
+            "surface-container-high": "#f1eee4",
+            "on-secondary-fixed": "#4c2e00",
+            "outline": "#83807a",
+            "primary-fixed-dim": "#ee7680",
+            "on-primary-fixed": "#220004",
+            "primary": "#a9414c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Bebas Neue"
+            ],
+            "display": [
+              "Bebas Neue"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .woven-crate-ring {
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(141, 89, 0, 0.08) 0px,
+        rgba(141, 89, 0, 0.08) 4px,
+        transparent 4px,
+        transparent 10px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(141, 89, 0, 0.08) 0px,
+        rgba(141, 89, 0, 0.08) 4px,
+        transparent 4px,
+        transparent 10px
+      );
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen pb-28">
+<!-- 1. Header -->
+<header class="sticky top-0 z-40 w-full bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="max-w-xl mx-auto px-4 py-3">
+<div class="flex items-center justify-between gap-3">
+<button aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-95 transition-all" onclick="history.back()" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline text-2xl tracking-wider text-on-surface flex-1 text-center pr-10">Build Your Mango Crate</h1>
+</div>
+<!-- Ripeness Preference Pill Toggle -->
+<div class="mt-3 flex justify-center">
+<div aria-label="Ripeness Preference" class="inline-flex p-1 rounded-full bg-surface-container-high w-full max-w-xs" role="group">
+<button class="flex-1 py-1.5 px-3 rounded-full text-xs font-label font-medium transition-all bg-primary text-on-primary shadow-sm" id="ripeness-today" onclick="setRipeness('today')" type="button">
+            Eat Today
+          </button>
+<button class="flex-1 py-1.5 px-3 rounded-full text-xs font-label font-medium transition-all text-on-surface-variant hover:text-on-surface" id="ripeness-3days" onclick="setRipeness('3days')" type="button">
+            Ripens in 3 Days
+          </button>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-xl mx-auto px-4 pt-5 space-y-6">
+<!-- 2. Live Circular Crate Visualizer -->
+<section aria-label="Live Crate Visualizer" class="bg-surface-container-low rounded-xl p-5 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div>
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-wider">Your Custom Crate</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="font-headline text-2xl tracking-wide text-on-surface" id="crate-weight-counter">3 KG / Min 3 KG</span>
+<span class="font-label text-xs px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container" id="crate-min-badge">Ready</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label text-xs text-on-surface-variant block">Crate Total</span>
+<span class="font-headline text-3xl tracking-wide text-primary" id="crate-total-price">₹832</span>
+</div>
+</div>
+<!-- Circular Woven Orchard Crate -->
+<div class="relative mx-auto w-56 h-56 rounded-full bg-surface-container woven-crate-ring border-4 border-secondary-container flex items-center justify-center shadow-inner">
+<div class="w-44 h-44 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center shadow-sm">
+<div class="flex flex-wrap items-center justify-center gap-2" id="crate-visualizer-items">
+<!-- Populated by JS -->
+</div>
+<p class="hidden font-label text-xs text-on-surface-variant px-2" id="crate-empty-msg">Add at least 3 KG of mangoes below</p>
+</div>
+</div>
+</section>
+<!-- 3. Variety Stepper List -->
+<section aria-label="Mango Varieties" class="space-y-3">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-headline text-xl tracking-wide text-on-surface">Select Varieties</h2>
+<span class="font-label text-xs text-on-surface-variant">1 KG increments</span>
+</div>
+<div class="space-y-3" id="variety-list">
+<!-- Banganapalle -->
+<article class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex items-center gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover flex-shrink-0 bg-surface-container" data-alt="Fresh golden yellow Banganapalle mangoes arranged on a rustic woven orchard basket in warm, bright morning sunlight. High-key natural light-mode photography with soft shadows, rich amber-gold fruit skin, and a clean cream background matching a modern organic farm aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzKFZaNL4BKO98pBi_VOdTZdBoteq2IWrB_r1nD5_5JETZ4R-j9BJCLIeE63-DQ8dn5UmlF1M3UK9Jp-jWA15YN_GOu9f51dGvZSw8M_qKev8VM0veCmVbd4t705Y-LlB_aOn6gpCR3t1SfjaKVddjfNPthRM3Cde-PAz7tjG5y8-Yow4OX8CP9luikEYJcYBWuyZKAQ3vJjxNoQtTNmWVkztJwxOTWsPIunp8HQfdNQ_4PotqsFjYXHmfIvmM-FY"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">18° Brix</span>
+<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">Krishna</span>
+</div>
+<h3 class="font-body font-bold text-base text-on-surface mt-1 truncate">Banganapalle</h3>
+<p class="font-label text-xs text-primary font-medium mt-0.5">₹249/kg</p>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button aria-label="Decrease Banganapalle" class="w-10 h-10 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all" onclick="updateQty('banganapalle', -1)" type="button">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<span class="font-label text-sm font-bold w-6 text-center" id="qty-banganapalle">2</span>
+<button aria-label="Increase Banganapalle" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-dim active:scale-95 transition-all" onclick="updateQty('banganapalle', 1)" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</article>
+<!-- Ulavapadu Alphonso -->
+<article class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex items-center gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover flex-shrink-0 bg-surface-container" data-alt="Ripe Ulavapadu Alphonso mangoes with saffron-orange skin and a subtle crimson blush resting on fresh green mango leaves. Bright, airy light-mode studio photography with warm sunlit highlights and crisp organic textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnXkF4vg0DXZZlkEmAkN6NuCuKaiOhJVaUFRdlKxPesTxFv3sTTFVy29XDB8OGmkfCD913wIu6rw-2zIcxEQ7Ke_eLUiu7TK90k-oJz3t1QpwOJXIBoAZHrgQimQ9go-UkRHBk0iZtzem2PuOnPE7NWkd6N6ktJ9xznFj_rfYJY5NeJ9KMpg7STz9nAGMsRth9qrInPGOFGTLEJVleJ8oUieMEfOn4xap2WUp3uvNIOGXFfRhYHNPotiyfASwRHRk"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">20° Brix</span>
+<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">Nellore</span>
+</div>
+<h3 class="font-body font-bold text-base text-on-surface mt-1 truncate">Ulavapadu Alphonso</h3>
+<p class="font-label text-xs text-primary font-medium mt-0.5">₹333/kg</p>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button aria-label="Decrease Ulavapadu Alphonso" class="w-10 h-10 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all" onclick="updateQty('alphonso', -1)" type="button">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<span class="font-label text-sm font-bold w-6 text-center" id="qty-alphonso">1</span>
+<button aria-label="Increase Ulavapadu Alphonso" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-dim active:scale-95 transition-all" onclick="updateQty('alphonso', 1)" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</article>
+<!-- Chinna Rasalu -->
+<article class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex items-center gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover flex-shrink-0 bg-surface-container" data-alt="Juicy Chinna Rasalu mangoes with smooth, vibrant yellow-green skin in a shallow ceramic bowl on a warm cream linen surface. Soft, diffused natural daylight creating an inviting, high-key artisanal orchard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgRvJHJOCkbq5RZYTndrTlgCqMbhCF0rPEErS93T5D2poz2V0gLj8dqU5O6gS09OGb8NfdyjubticlxCTqWCrFqp7QCq9C1ybRDAcsOT9oiOSetFhN1fG0mvqtSp6kwn0galI3mHpu6mM7AcDCTM6sR-I9Nvhv_YOZ1S8H78d71HSzpOK98sbkwoLUtovtzAfdyO869awbkcDg7fuM4oph3B0DWmm-1k7II01nUsuUvgSbQ7cwoEJIOr71CdlOcwg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">21° Brix</span>
+<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">Nuzvid</span>
+</div>
+<h3 class="font-body font-bold text-base text-on-surface mt-1 truncate">Chinna Rasalu</h3>
+<p class="font-label text-xs text-primary font-medium mt-0.5">₹283/kg</p>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button aria-label="Decrease Chinna Rasalu" class="w-10 h-10 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all" onclick="updateQty('rasalu', -1)" type="button">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<span class="font-label text-sm font-bold w-6 text-center" id="qty-rasalu">0</span>
+<button aria-label="Increase Chinna Rasalu" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-dim active:scale-95 transition-all" onclick="updateQty('rasalu', 1)" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</article>
+<!-- Suvarnarekha -->
+<article class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex items-center gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover flex-shrink-0 bg-surface-container" data-alt="Distinctive Suvarnarekha mangoes featuring a rosy red shoulder blush fading into golden yellow, photographed on a clean off-white stone surface. Crisp, bright light-mode editorial food photography with warm orchard tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVsVAEaN10gd4JbfoEj9AL0mF0Oq993dn2-moABNP-dYaLo2I6td8AMIGaL30_V_VvadlffzOyi4lCEy2um2baXzOrjqGuXluXeRbAcLu-vRD2i-GR76V7HCdkhOLWjh6iMA_nqxEQORwN9v5EWn2u9v-QyPRJwNc5eKrl7-dOXAPuUthCC4HhodP7P89kg46PR-2iPEdRr2eQ-tclWZE7euCqHy7SX5V_BxdT_B3-bDAkVowEM40vAlA1lmbn6Ng"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">17° Brix</span>
+<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">Vizag</span>
+</div>
+<h3 class="font-body font-bold text-base text-on-surface mt-1 truncate">Suvarnarekha</h3>
+<p class="font-label text-xs text-primary font-medium mt-0.5">₹233/kg</p>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button aria-label="Decrease Suvarnarekha" class="w-10 h-10 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all" onclick="updateQty('suvarnarekha', -1)" type="button">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<span class="font-label text-sm font-bold w-6 text-center" id="qty-suvarnarekha">0</span>
+<button aria-label="Increase Suvarnarekha" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-dim active:scale-95 transition-all" onclick="updateQty('suvarnarekha', 1)" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</article>
+<!-- Anantapur Kesar -->
+<article class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex items-center gap-3.5">
+<img class="w-20 h-20 rounded-lg object-cover flex-shrink-0 bg-surface-container" data-alt="Sun-kissed Anantapur Kesar mangoes with deep saffron-amber skin and a fresh stem, arranged on a natural wooden tray. Warm, bright morning sunlight with clean shadows and a fresh, premium light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnwBDHHGbjRy7jadiARextwlZei-CdwId0nqd92Uyvz80kDQZQEIsaXIK83npwrX7yddtjzOOy0erz9UOQn5YSBVwQ5rQesAyXw0RYdjkgLWZlTXRazuKb8TrmDDy2-cKZehDZMK0FXVtBhRia7bSzaV4pYB-pr4Mh9OjasX-_ipeSI-q7Cb-Q41Oe9jBFmuAdN9i-iP6dOq8npP9pWEKPYYyHjOPEL9McdOGJzOh2lE0DHi_b_6bXgSOcsNAjr2c"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">19° Brix</span>
+<span class="font-label text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">Anantapur</span>
+</div>
+<h3 class="font-body font-bold text-base text-on-surface mt-1 truncate">Anantapur Kesar</h3>
+<p class="font-label text-xs text-primary font-medium mt-0.5">₹266/kg</p>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button aria-label="Decrease Anantapur Kesar" class="w-10 h-10 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all" onclick="updateQty('kesar', -1)" type="button">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<span class="font-label text-sm font-bold w-6 text-center" id="qty-kesar">0</span>
+<button aria-label="Increase Anantapur Kesar" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-dim active:scale-95 transition-all" onclick="updateQty('kesar', 1)" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- 4. Optional Gift Note Card -->
+<section aria-label="Gift Note" class="bg-surface-container-low rounded-xl p-4 shadow-sm">
+<button class="w-full flex items-center justify-between text-left" onclick="toggleGiftNote()" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">card_giftcard</span>
+<div>
+<span class="font-body font-semibold text-sm text-on-surface block">Add a Free Gift Note</span>
+<span class="font-label text-xs text-on-surface-variant">Handwritten on orchard parchment</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200" id="gift-chevron">expand_more</span>
+</button>
+<div class="mt-3 pt-3 border-t border-outline-variant/30" id="gift-note-body">
+<textarea class="w-full rounded-lg bg-surface-container-lowest border-outline-variant text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-primary" id="gift-note-input" maxlength="140" placeholder="e.g., Wishing your family a sweet and golden mango season!" rows="2"></textarea>
+</div>
+</section>
+</main>
+<!-- 5. Sticky Bottom Checkout Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-surface-container/95 backdrop-blur-md shadow-lg">
+<div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+<div>
+<span class="font-headline text-xl tracking-wide text-on-surface block" id="sticky-summary">3 KG Crate • ₹832</span>
+<span class="font-label text-xs text-on-surface-variant" id="sticky-ripeness-label">Ripeness: Eat Today</span>
+</div>
+<button class="px-6 py-3 rounded-full bg-primary text-on-primary font-body font-bold text-sm shadow-md hover:bg-primary-dim active:scale-95 transition-all" id="order-cta" onclick="submitOrder()" type="button">
+        Order Custom Box
+      </button>
+</div>
+</div>
+<!-- Toast Feedback -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-inverse-surface text-surface px-4 py-2.5 rounded-full shadow-lg font-label text-xs" id="toast">
+    Custom crate added to your order!
+  </div>
+<script>
+    const varieties = {
+      banganapalle: { name: 'Banganapalle', price: 249, qty: 2 },
+      alphonso: { name: 'Ulavapadu Alphonso', price: 333, qty: 1 },
+      rasalu: { name: 'Chinna Rasalu', price: 283, qty: 0 },
+      suvarnarekha: { name: 'Suvarnarekha', price: 233, qty: 0 },
+      kesar: { name: 'Anantapur Kesar', price: 266, qty: 0 }
+    };
+
+    let ripeness = 'today';
+
+    function setRipeness(mode) {
+      ripeness = mode;
+      const btnToday = document.getElementById('ripeness-today');
+      const btn3Days = document.getElementById('ripeness-3days');
+      const label = document.getElementById('sticky-ripeness-label');
+
+      if (mode === 'today') {
+        btnToday.className = 'flex-1 py-1.5 px-3 rounded-full text-xs font-label font-medium transition-all bg-primary text-on-primary shadow-sm';
+        btn3Days.className = 'flex-1 py-1.5 px-3 rounded-full text-xs font-label font-medium transition-all text-on-surface-variant hover:text-on-surface';
+        label.textContent = 'Ripeness: Eat Today';
+      } else {
+        btn3Days.className = 'flex-1 py-1.5 px-3 rounded-full text-xs font-label font-medium transition-all bg-primary text-on-primary shadow-sm';
+        btnToday.className = 'flex-1 py-1.5 px-3 rounded-full text-xs font-label font-medium transition-all text-on-surface-variant hover:text-on-surface';
+        label.textContent = 'Ripeness: Ripens in 3 Days';
+      }
+    }
+
+    function updateQty(key, delta) {
+      const next = varieties[key].qty + delta;
+      if (next < 0 || next > 15) return;
+      varieties[key].qty = next;
+      document.getElementById(`qty-${key}`).textContent = next;
+      renderCrate();
+    }
+
+    function renderCrate() {
+      let totalKg = 0;
+      let totalPrice = 0;
+      const container = document.getElementById('crate-visualizer-items');
+      const emptyMsg = document.getElementById('crate-empty-msg');
+      container.innerHTML = '';
+
+      Object.keys(varieties).forEach(key => {
+        const item = varieties[key];
+        if (item.qty > 0) {
+          totalKg += item.qty;
+          totalPrice += item.qty * item.price;
+
+          const badge = document.createElement('div');
+          badge.className = 'flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full shadow-sm';
+          badge.innerHTML = `
+            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">eco</span>
+            <span class="font-label text-xs font-bold">${item.qty}kg</span>
+          `;
+          container.appendChild(badge);
+        }
+      });
+
+      if (totalKg === 0) {
+        emptyMsg.classList.remove('hidden');
+      } else {
+        emptyMsg.classList.add('hidden');
+      }
+
+      document.getElementById('crate-weight-counter').textContent = `${totalKg} KG / Min 3 KG`;
+      document.getElementById('crate-total-price').textContent = `₹${totalPrice}`;
+      document.getElementById('sticky-summary').textContent = `${totalKg} KG Crate • ₹${totalPrice}`;
+
+      const minBadge = document.getElementById('crate-min-badge');
+      const cta = document.getElementById('order-cta');
+      if (totalKg >= 3) {
+        minBadge.textContent = 'Ready';
+        minBadge.className = 'font-label text-xs px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container';
+        cta.disabled = false;
+        cta.classList.remove('opacity-50', 'cursor-not-allowed');
+      } else {
+        minBadge.textContent = `Add ${3 - totalKg} KG`;
+        minBadge.className = 'font-label text-xs px-2 py-0.5 rounded-full bg-error-container text-on-error-container';
+        cta.disabled = true;
+        cta.classList.add('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    function toggleGiftNote() {
+      const body = document.getElementById('gift-note-body');
+      const chevron = document.getElementById('gift-chevron');
+      body.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+
+    function submitOrder() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+
+    renderCrate();
+  </script>
+</body></html>

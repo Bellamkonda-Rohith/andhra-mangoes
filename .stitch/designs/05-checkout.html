@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout &amp; Payment — Suvarna Orchards</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fffbff",
+            "inverse-surface": "#0f0e0a",
+            "on-error-container": "#520c00",
+            "surface-container-lowest": "#ffffff",
+            "background": "#fffbff",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "secondary-dim": "#7d4e00",
+            "on-secondary-fixed-variant": "#724700",
+            "on-background": "#393833",
+            "tertiary-fixed-dim": "#b1f0ce",
+            "secondary": "#8d5900",
+            "surface-bright": "#fffbff",
+            "surface-container-highest": "#ece8de",
+            "inverse-primary": "#ff838c",
+            "on-tertiary-container": "#27654a",
+            "error-dim": "#b92902",
+            "on-surface": "#393833",
+            "on-tertiary-fixed-variant": "#336f54",
+            "surface-container-high": "#f1eee4",
+            "surface-variant": "#ece8de",
+            "tertiary-container": "#beffdc",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#220004",
+            "surface-tint": "#a9414c",
+            "primary-container": "#ff838c",
+            "tertiary-dim": "#256348",
+            "error-container": "#f95630",
+            "surface-dim": "#e6e2d8",
+            "secondary-fixed-dim": "#ffb554",
+            "on-primary-container": "#5a0316",
+            "tertiary": "#336f54",
+            "on-surface-variant": "#66645e",
+            "tertiary-fixed": "#beffdc",
+            "error": "#be2d06",
+            "primary": "#a9414c",
+            "outline": "#83807a",
+            "inverse-on-surface": "#9f9d96",
+            "on-secondary-container": "#663f00",
+            "outline-variant": "#bcb9b2",
+            "on-primary-fixed-variant": "#670e1e",
+            "surface-container-low": "#fdf9f0",
+            "primary-dim": "#9a3541",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#4c2e00",
+            "on-tertiary-fixed": "#105239",
+            "primary-fixed-dim": "#ee7680",
+            "secondary-container": "#ffc885",
+            "primary-fixed": "#ff838c",
+            "secondary-fixed": "#ffc885",
+            "surface-container": "#f7f3ea"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Bebas Neue"
+            ],
+            "display": [
+              "Bebas Neue"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased min-h-screen pb-28">
+<!-- 1. Header -->
+<header class="sticky top-0 w-full z-40 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-2xl mx-auto">
+<button aria-label="Go back" class="flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-200" onclick="history.back()" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline text-xl sm:text-2xl tracking-wider text-on-surface font-bold">Checkout &amp; Payment</h1>
+<div class="flex items-center gap-1.5 bg-tertiary-container/70 text-on-tertiary-container px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="font-label text-[11px] font-semibold tracking-tight whitespace-nowrap">100% Secure UPI</span>
+</div>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="max-w-2xl mx-auto px-4 pt-5 space-y-5">
+<!-- 2. Crate Summary List -->
+<section aria-labelledby="crate-heading" class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline text-xl tracking-wide text-on-surface" id="crate-heading">Your Harvest Crate</h2>
+<span class="font-label text-xs text-on-surface-variant bg-surface-container-high px-2.5 py-0.5 rounded-full" id="item-count-badge">2 Items</span>
+</div>
+<div class="space-y-3" id="crate-items-container">
+<!-- Item 1 -->
+<article class="crate-item bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex items-center gap-3.5 transition-all duration-200" data-price="749" data-qty="1">
+<img class="w-16 h-16 rounded-lg object-cover bg-surface-container shrink-0" data-alt="Fresh golden yellow Banganapalle mangoes neatly packed in a rustic kraft paper 3kg orchard box with dry hay cushioning. Warm natural morning sunlight, soft cream and ivory background aesthetic with deep maroon branding accents, artisanal farm-to-table photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1x7hu7VM8ZcXTtdCOFCErPzjYkkDHm9E0rojy0mNTertc2K2Sa2hdPrah0kG6xg7NcqNIMWXt88p_OAoW4vWOAbms3I8Qshp6NxavUGT3nEqWAMTVatSV7I2Ld5fx5jH_t4u5W1y8j9YdKeglG5Rj8m6wZp-yE8Ysz-AAJ0R3jbOXob7s7wV_7fwWbMSw2KE6B33RCHsnnr9a4JXsBRYLMzxEt8sx7Nbf6MnmRevhBvVzkic8eDgvgigdoNHf5Eg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-semibold text-sm text-on-surface leading-snug truncate">Banganapalle (3KG Box)</h3>
+<button aria-label="Remove Banganapalle (3KG Box)" class="text-on-surface-variant hover:text-error p-1 -mr-1 -mt-1 rounded-full transition-colors" onclick="removeItem(this)" type="button">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">Naturally ripened, carbide-free</p>
+<div class="flex items-center justify-between mt-2.5">
+<span class="font-label font-semibold text-sm text-primary">₹749</span>
+<div class="flex items-center bg-surface-container rounded-full p-0.5">
+<button aria-label="Decrease quantity" class="w-7 h-7 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-highest active:scale-95 transition-all" onclick="updateQty(this, -1)" type="button">
+<span class="material-symbols-outlined text-base">remove</span>
+</button>
+<span class="qty-value font-label text-xs font-semibold w-7 text-center text-on-surface">1</span>
+<button aria-label="Increase quantity" class="w-7 h-7 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-highest active:scale-95 transition-all" onclick="updateQty(this, 1)" type="button">
+<span class="material-symbols-outlined text-base">add</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Item 2 -->
+<article class="crate-item bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex items-center gap-3.5 transition-all duration-200" data-price="832" data-qty="1">
+<img class="w-16 h-16 rounded-lg object-cover bg-surface-container shrink-0" data-alt="Assorted Andhra heirloom mangoes including Rasalu and Himayat arranged in a custom wooden orchard crate. Warm ivory and cream surface, soft diffused daylight, rich golden and blush-red mango skins, premium farm harvest presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdAhZm6uXW1mxOLqWGoVxMO8L2C9-japrtEKnECDEe2xkhu8Z6V5uH5oZEkZbkEbFuneEuz2Rg5hVAhSmKEYpEOWhvOPuc5Vrk2lk2ccSC5FM6jdtXlx3cIjeZ4oC4GiDgUcjQUKBE6iC-CSxlkUpr082it-pXhBvk_4QIvZiW56JLdYKLyZxZVsx1ui1AL2JzV1YX5c4LwwlNBRNz_xPrawhRJUEBxFMH07P8gs8a30d9oH9NFEXloNEOQ75dc40"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-semibold text-sm text-on-surface leading-snug truncate">Custom 3KG Andhra Crate</h3>
+<button aria-label="Remove Custom 3KG Andhra Crate" class="text-on-surface-variant hover:text-error p-1 -mr-1 -mt-1 rounded-full transition-colors" onclick="removeItem(this)" type="button">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">Mixed Rasalu &amp; Himayat selection</p>
+<div class="flex items-center justify-between mt-2.5">
+<span class="font-label font-semibold text-sm text-primary">₹832</span>
+<div class="flex items-center bg-surface-container rounded-full p-0.5">
+<button aria-label="Decrease quantity" class="w-7 h-7 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-highest active:scale-95 transition-all" onclick="updateQty(this, -1)" type="button">
+<span class="material-symbols-outlined text-base">remove</span>
+</button>
+<span class="qty-value font-label text-xs font-semibold w-7 text-center text-on-surface">1</span>
+<button aria-label="Increase quantity" class="w-7 h-7 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-highest active:scale-95 transition-all" onclick="updateQty(this, 1)" type="button">
+<span class="material-symbols-outlined text-base">add</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- 3. Indian Pincode Serviceability Card -->
+<section aria-labelledby="pincode-heading" class="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">local_shipping</span>
+<h2 class="font-headline text-xl tracking-wide text-on-surface" id="pincode-heading">Delivery Pincode Check</h2>
+</div>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-low px-3.5 py-2.5 font-label text-sm text-on-surface focus:border-primary focus:ring-primary" id="pincode-input" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit Pincode" type="text" value="500081"/>
+</div>
+<button class="px-5 py-2.5 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:bg-primary-dim active:scale-95 transition-all duration-200" onclick="checkPincode()" type="button">
+          Check
+        </button>
+</div>
+<div class="flex items-start gap-2.5 bg-tertiary-container text-on-tertiary-container rounded-lg p-3" id="pincode-banner">
+<span class="material-symbols-outlined text-lg shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="text-xs font-medium leading-relaxed">
+          Express 24-Hr Farm Delivery available (Andhra &amp; Telangana)! Free Shipping Unlocked
+        </p>
+</div>
+</section>
+<!-- 4. Delivery Address Form -->
+<section aria-labelledby="address-heading" class="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-3.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">location_on</span>
+<h2 class="font-headline text-xl tracking-wide text-on-surface" id="address-heading">Delivery Address</h2>
+</div>
+<div class="space-y-3">
+<div>
+<label class="block font-label text-xs text-on-surface-variant mb-1" for="full-name">Full Name</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-low px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary" id="full-name" placeholder="e.g. Ananya Reddy" type="text"/>
+</div>
+<div>
+<label class="block font-label text-xs text-on-surface-variant mb-1" for="whatsapp-number">WhatsApp Mobile Number</label>
+<div class="flex">
+<span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-outline-variant bg-surface-container text-on-surface-variant font-label text-sm font-medium">+91</span>
+<input class="w-full rounded-r-lg border-outline-variant bg-surface-container-low px-3.5 py-2.5 font-label text-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary" id="whatsapp-number" inputmode="numeric" maxlength="10" placeholder="98765 43210" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block font-label text-xs text-on-surface-variant mb-1" for="street-address">Street / Flat Address</label>
+<textarea class="w-full rounded-lg border-outline-variant bg-surface-container-low px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary resize-none" id="street-address" placeholder="Flat 402, Madhapur Main Rd, Near Cyber Towers" rows="2"></textarea>
+</div>
+</div>
+</section>
+<!-- 5. Payment Method Selector -->
+<section aria-labelledby="payment-heading" class="space-y-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">payments</span>
+<h2 class="font-headline text-xl tracking-wide text-on-surface" id="payment-heading">Payment Method</h2>
+</div>
+<div aria-label="Payment Method" class="space-y-2.5" role="radiogroup">
+<!-- Option 1: UPI / Razorpay (Selected by default) -->
+<button aria-checked="true" class="w-full text-left bg-surface-container-lowest rounded-xl p-4 shadow-sm ring-2 ring-primary flex items-start gap-3.5 transition-all duration-200" id="pay-card-upi" onclick="selectPayment('upi')" role="radio" type="button">
+<div class="mt-0.5 w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center shrink-0">
+<div class="w-2.5 h-2.5 rounded-full bg-primary" id="radio-dot-upi"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between gap-2">
+<span class="font-semibold text-sm text-on-surface">UPI / GPay / PhonePe / Cards</span>
+<span class="font-label text-[10px] font-semibold bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full">INSTANT</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Powered by Razorpay — Instant Confirmation</p>
+</div>
+</button>
+<!-- Option 2: Cash on Delivery -->
+<button aria-checked="false" class="w-full text-left bg-surface-container-lowest rounded-xl p-4 shadow-sm ring-1 ring-outline-variant/50 flex items-start gap-3.5 hover:bg-surface-container transition-all duration-200" id="pay-card-cod" onclick="selectPayment('cod')" role="radio" type="button">
+<div class="mt-0.5 w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center shrink-0">
+<div class="w-2.5 h-2.5 rounded-full bg-primary hidden" id="radio-dot-cod"></div>
+</div>
+<div class="flex-1">
+<span class="font-semibold text-sm text-on-surface">Cash on Delivery</span>
+<p class="text-xs text-on-surface-variant mt-1">Pay via cash or UPI QR at your doorstep</p>
+</div>
+</button>
+</div>
+</section>
+</main>
+<!-- 6. Sticky Bottom Pay Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(57,56,51,0.08)]">
+<div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+<div>
+<span class="block font-label text-[10px] tracking-wider text-on-surface-variant">ORDER TOTAL</span>
+<span class="font-headline text-2xl tracking-wide text-on-surface" id="bottom-total">₹1,581</span>
+</div>
+<button class="flex-1 max-w-xs bg-primary hover:bg-primary-dim text-on-primary font-semibold text-sm py-3.5 px-5 rounded-xl shadow-md active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" id="pay-cta-btn" onclick="handleCheckout()" type="button">
+<span id="pay-cta-text">Pay ₹1,581 via UPI / Razorpay</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Toast Feedback -->
+<div class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-inverse-surface text-surface px-4 py-2.5 rounded-full shadow-lg text-xs font-medium flex items-center gap-2" id="toast">
+<span class="material-symbols-outlined text-base text-tertiary-fixed">check_circle</span>
+<span id="toast-msg"></span>
+</div>
+<script>
+    let selectedPayment = 'upi';
+
+    function formatINR(amount) {
+      return '₹' + amount.toLocaleString('en-IN');
+    }
+
+    function recalculateTotal() {
+      const items = document.querySelectorAll('.crate-item');
+      let total = 0;
+      let count = 0;
+      items.forEach(item => {
+        const price = parseInt(item.dataset.price, 10);
+        const qty = parseInt(item.dataset.qty, 10);
+        total += price * qty;
+        count += qty;
+      });
+
+      document.getElementById('item-count-badge').textContent = count + (count === 1 ? ' Item' : ' Items');
+      document.getElementById('bottom-total').textContent = formatINR(total);
+      updatePayButtonLabel(total);
+    }
+
+    function updatePayButtonLabel(total) {
+      const formatted = formatINR(total);
+      const ctaText = document.getElementById('pay-cta-text');
+      if (selectedPayment === 'upi') {
+        ctaText.textContent = `Pay ${formatted} via UPI / Razorpay`;
+      } else {
+        ctaText.textContent = `Place COD Order (${formatted})`;
+      }
+    }
+
+    function updateQty(btn, delta) {
+      const card = btn.closest('.crate-item');
+      let qty = parseInt(card.dataset.qty, 10) + delta;
+      if (qty < 1) return;
+      card.dataset.qty = qty;
+      card.querySelector('.qty-value').textContent = qty;
+      recalculateTotal();
+    }
+
+    function removeItem(btn) {
+      const card = btn.closest('.crate-item');
+      card.remove();
+      recalculateTotal();
+    }
+
+    function selectPayment(method) {
+      selectedPayment = method;
+      const upiCard = document.getElementById('pay-card-upi');
+      const codCard = document.getElementById('pay-card-cod');
+      const upiDot = document.getElementById('radio-dot-upi');
+      const codDot = document.getElementById('radio-dot-cod');
+
+      if (method === 'upi') {
+        upiCard.classList.add('ring-2', 'ring-primary');
+        upiCard.classList.remove('ring-1', 'ring-outline-variant/50');
+        upiCard.setAttribute('aria-checked', 'true');
+        upiDot.classList.remove('hidden');
+
+        codCard.classList.remove('ring-2', 'ring-primary');
+        codCard.classList.add('ring-1', 'ring-outline-variant/50');
+        codCard.setAttribute('aria-checked', 'false');
+        codDot.classList.add('hidden');
+      } else {
+        codCard.classList.add('ring-2', 'ring-primary');
+        codCard.classList.remove('ring-1', 'ring-outline-variant/50');
+        codCard.setAttribute('aria-checked', 'true');
+        codDot.classList.remove('hidden');
+
+        upiCard.classList.remove('ring-2', 'ring-primary');
+        upiCard.classList.add('ring-1', 'ring-outline-variant/50');
+        upiCard.setAttribute('aria-checked', 'false');
+        upiDot.classList.add('hidden');
+      }
+
+      const items = document.querySelectorAll('.crate-item');
+      let total = 0;
+      items.forEach(item => {
+        total += parseInt(item.dataset.price, 10) * parseInt(item.dataset.qty, 10);
+      });
+      updatePayButtonLabel(total);
+    }
+
+    function checkPincode() {
+      const pin = document.getElementById('pincode-input').value.trim();
+      if (pin.length === 6) {
+        showToast(`Pincode ${pin} verified for Express 24-Hr Delivery!`);
+      } else {
+        showToast('Please enter a valid 6-digit Indian pincode.');
+      }
+    }
+
+    function handleCheckout() {
+      showToast(selectedPayment === 'upi' ? 'Opening Razorpay UPI Gateway...' : 'Confirming your Cash on Delivery order...');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+  </script>
+</body></html>

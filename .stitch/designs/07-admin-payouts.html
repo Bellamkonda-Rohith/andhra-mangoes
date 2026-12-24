@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Orchard Admin • Nuzvid | Suvarna Orchards</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#ff838c",
+            "secondary-container": "#ffc885",
+            "surface-tint": "#a9414c",
+            "on-tertiary-fixed": "#105239",
+            "error-dim": "#b92902",
+            "primary-fixed-dim": "#ee7680",
+            "surface-container-high": "#f1eee4",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#ff838c",
+            "tertiary-container": "#beffdc",
+            "on-tertiary-fixed-variant": "#336f54",
+            "secondary-fixed": "#ffc885",
+            "on-primary-fixed-variant": "#670e1e",
+            "on-tertiary": "#ffffff",
+            "secondary-dim": "#7d4e00",
+            "surface-container": "#f7f3ea",
+            "primary": "#a9414c",
+            "error-container": "#f95630",
+            "tertiary-dim": "#256348",
+            "on-error": "#ffffff",
+            "primary-container": "#ff838c",
+            "secondary": "#8d5900",
+            "secondary-fixed-dim": "#ffb554",
+            "tertiary": "#336f54",
+            "surface-dim": "#e6e2d8",
+            "inverse-on-surface": "#9f9d96",
+            "inverse-surface": "#0f0e0a",
+            "on-tertiary-container": "#27654a",
+            "tertiary-fixed-dim": "#b1f0ce",
+            "on-surface": "#393833",
+            "tertiary-fixed": "#beffdc",
+            "on-error-container": "#520c00",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#fffbff",
+            "on-secondary-container": "#663f00",
+            "primary-dim": "#9a3541",
+            "on-primary-fixed": "#220004",
+            "on-surface-variant": "#66645e",
+            "on-secondary-fixed-variant": "#724700",
+            "surface": "#fffbff",
+            "on-primary-container": "#5a0316",
+            "surface-container-low": "#fdf9f0",
+            "on-background": "#393833",
+            "outline-variant": "#bcb9b2",
+            "error": "#be2d06",
+            "surface-variant": "#ece8de",
+            "background": "#fffbff",
+            "surface-container-highest": "#ece8de",
+            "on-secondary-fixed": "#4c2e00",
+            "on-primary": "#ffffff",
+            "outline": "#83807a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Bebas Neue"
+            ],
+            "display": [
+              "Bebas Neue"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen pb-24">
+<header class="sticky top-0 w-full z-40 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-2xl mx-auto">
+<div class="flex flex-col">
+<h1 class="font-headline text-2xl font-bold tracking-wider text-on-surface leading-none">Orchard Admin • Nuzvid</h1>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-tertiary text-[15px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label text-[11px] font-medium text-tertiary">AP Bank Synced</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 bg-tertiary-container text-on-tertiary-container px-3 py-1.5 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label text-xs font-semibold">Season Active</span>
+</div>
+</div>
+</header>
+<main class="max-w-2xl mx-auto px-4 pt-4 space-y-5">
+<section class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-low rounded-xl p-4 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1.5 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-tertiary text-lg">account_balance</span>
+<span class="text-xs font-semibold leading-tight">Settled to AP Bank</span>
+</div>
+<p class="font-headline text-3xl tracking-wide text-tertiary leading-none">₹1,42,800</p>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-3 leading-snug">Last payout: Today via Razorpay (T+2)</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1.5 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-secondary text-lg">schedule</span>
+<span class="text-xs font-semibold leading-tight">Pending Settlement</span>
+</div>
+<p class="font-headline text-3xl tracking-wide text-secondary leading-none">₹18,450</p>
+</div>
+<div class="mt-3">
+<span class="inline-block bg-secondary-container text-on-secondary-container font-label text-[11px] font-medium px-2.5 py-0.5 rounded-full">12 Paid UPI Orders</span>
+</div>
+</div>
+</section>
+<section class="bg-surface-container rounded-xl p-4 shadow-sm">
+<div class="flex items-center justify-between gap-2 mb-3">
+<h2 class="font-label text-xs font-bold tracking-wider text-on-surface-variant">TODAY'S HARVEST QUEUE (BY VARIETY)</h2>
+<span class="bg-tertiary-container text-on-tertiary-container font-label text-[11px] font-semibold px-2.5 py-0.5 rounded-full whitespace-nowrap">91 KG Dawn Pick</span>
+</div>
+<div class="space-y-2">
+<button class="w-full flex items-center justify-between bg-surface-container-lowest rounded-lg px-3.5 py-2.5 shadow-sm hover:bg-surface-container-high active:scale-[0.99] transition-all duration-150 text-left" type="button">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+<span class="text-sm font-bold text-on-surface">Banganapalle: 48 KG (16 Boxes)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between bg-surface-container-lowest rounded-lg px-3.5 py-2.5 shadow-sm hover:bg-surface-container-high active:scale-[0.99] transition-all duration-150 text-left" type="button">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+<span class="text-sm font-bold text-on-surface">Ulavapadu Alphonso: 25 KG (8 Boxes)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between bg-surface-container-lowest rounded-lg px-3.5 py-2.5 shadow-sm hover:bg-surface-container-high active:scale-[0.99] transition-all duration-150 text-left" type="button">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary shrink-0"></span>
+<span class="text-sm font-bold text-on-surface">Chinna Rasalu: 18 KG (6 Boxes)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">chevron_right</span>
+</button>
+</div>
+</section>
+<section class="space-y-3">
+<div class="flex items-center justify-between px-0.5">
+<h2 class="font-headline text-xl tracking-wide text-on-surface">ACTIVE ORDERS</h2>
+<span class="font-label text-xs font-semibold text-primary">3 Ready to Dispatch</span>
+</div>
+<article class="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="font-label text-sm font-bold text-on-surface">#SUV-2026-8412 • ₹1,581 Paid UPI</p>
+<div class="flex items-center gap-1 text-xs text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[15px] text-primary">location_on</span>
+<span>Hyderabad 500081</span>
+</div>
+</div>
+<span class="bg-tertiary-container text-on-tertiary-container font-label text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0">Paid UPI</span>
+</div>
+<div class="bg-surface-container-low rounded-lg px-3 py-2 text-xs font-semibold text-on-surface">
+          3 Boxes • Banganapalle (9 KG)
+        </div>
+<div class="flex items-center gap-2 pt-0.5">
+<button class="flex-1 bg-on-primary-fixed-variant text-on-primary text-xs font-semibold py-2.5 px-3 rounded-lg shadow-sm hover:opacity-95 active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5" onclick="handleDispatch(this, '#SUV-2026-8412')" type="button">
+<span class="material-symbols-outlined text-base">local_shipping</span>
+<span>Mark Packed &amp; Dispatch</span>
+</button>
+<button class="bg-tertiary-container text-on-tertiary-container text-xs font-semibold py-2.5 px-3.5 rounded-lg hover:opacity-90 active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5" onclick="handleWhatsApp('#SUV-2026-8412')" type="button">
+<span class="material-symbols-outlined text-base">chat</span>
+<span>WhatsApp</span>
+</button>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="font-label text-sm font-bold text-on-surface">#SUV-2026-8411 • ₹2,140 Paid UPI</p>
+<div class="flex items-center gap-1 text-xs text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[15px] text-primary">location_on</span>
+<span>Vijayawada 520010</span>
+</div>
+</div>
+<span class="bg-tertiary-container text-on-tertiary-container font-label text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0">Paid UPI</span>
+</div>
+<div class="bg-surface-container-low rounded-lg px-3 py-2 text-xs font-semibold text-on-surface">
+          4 Boxes • Ulavapadu Alphonso (12 KG)
+        </div>
+<div class="flex items-center gap-2 pt-0.5">
+<button class="flex-1 bg-on-primary-fixed-variant text-on-primary text-xs font-semibold py-2.5 px-3 rounded-lg shadow-sm hover:opacity-95 active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5" onclick="handleDispatch(this, '#SUV-2026-8411')" type="button">
+<span class="material-symbols-outlined text-base">local_shipping</span>
+<span>Mark Packed &amp; Dispatch</span>
+</button>
+<button class="bg-tertiary-container text-on-tertiary-container text-xs font-semibold py-2.5 px-3.5 rounded-lg hover:opacity-90 active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5" onclick="handleWhatsApp('#SUV-2026-8411')" type="button">
+<span class="material-symbols-outlined text-base">chat</span>
+<span>WhatsApp</span>
+</button>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="font-label text-sm font-bold text-on-surface">#SUV-2026-8409 • ₹960 Paid UPI</p>
+<div class="flex items-center gap-1 text-xs text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[15px] text-primary">location_on</span>
+<span>Visakhapatnam 530003</span>
+</div>
+</div>
+<span class="bg-tertiary-container text-on-tertiary-container font-label text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0">Paid UPI</span>
+</div>
+<div class="bg-surface-container-low rounded-lg px-3 py-2 text-xs font-semibold text-on-surface">
+          2 Boxes • Chinna Rasalu (6 KG)
+        </div>
+<div class="flex items-center gap-2 pt-0.5">
+<button class="flex-1 bg-on-primary-fixed-variant text-on-primary text-xs font-semibold py-2.5 px-3 rounded-lg shadow-sm hover:opacity-95 active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5" onclick="handleDispatch(this, '#SUV-2026-8409')" type="button">
+<span class="material-symbols-outlined text-base">local_shipping</span>
+<span>Mark Packed &amp; Dispatch</span>
+</button>
+<button class="bg-tertiary-container text-on-tertiary-container text-xs font-semibold py-2.5 px-3.5 rounded-lg hover:opacity-90 active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5" onclick="handleWhatsApp('#SUV-2026-8409')" type="button">
+<span class="material-symbols-outlined text-base">chat</span>
+<span>WhatsApp</span>
+</button>
+</div>
+</article>
+</section>
+</main>
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden bg-inverse-surface text-surface px-4 py-2 rounded-full shadow-lg font-label text-xs whitespace-nowrap" id="toast"></div>
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container shadow-lg rounded-t-xl flex justify-around items-center px-4 py-2">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1.5 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label text-xs font-semibold mt-0.5">Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-full px-4 py-1.5 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-xl">eco</span>
+<span class="font-label text-xs mt-0.5">Harvest Stock</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-full px-4 py-1.5 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+<span class="font-label text-xs mt-0.5">Bank Payouts</span>
+</button>
+</nav>
+<script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    function handleDispatch(btn, orderId) {
+      btn.classList.remove('bg-on-primary-fixed-variant', 'text-on-primary');
+      btn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+      btn.innerHTML = '<span class="material-symbols-outlined text-base">check_circle</span><span>Packed &amp; Dispatched</span>';
+      btn.disabled = true;
+      showToast(orderId + ' marked packed & ready for courier');
+    }
+
+    function handleWhatsApp(orderId) {
+      showToast('Opening WhatsApp update for ' + orderId);
+    }
+  </script>
+</body></html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suvarna Orchards — Complete 7-Screen Stitch Production Designs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#1C0A0E] text-[#FAF6EE] min-h-screen flex flex-col">
+  <header class="bg-[#6E1423] border-b border-white/15 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="font-black text-lg tracking-wide text-[#FFB703]">SUVARNA ORCHARDS — STITCH PRODUCTION SCREENS</h1>
+      <p class="text-xs text-white/75">End-to-End Andhra Mango E-Commerce (Discovery → Custom Crate → Razorpay UPI → Bank Payouts)</p>
+    </div>
+    <a href="/prototype" class="px-4 py-1.5 rounded-full bg-[#FFB703] text-[#1C0A0E] font-bold text-xs hover:bg-amber-400">
+      Open Interactive 3D Prototype ↗
+    </a>
+  </header>
+
+  <nav class="bg-[#2B070E] border-b border-white/10 px-4 py-2.5 flex gap-2 overflow-x-auto">
+    <button onclick="loadScreen('01-home.html', this)" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FFB703] text-[#1C0A0E] cursor-pointer">01. Home & 3D Platter</button>
+    <button onclick="loadScreen('02-product-detail.html', this)" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20 cursor-pointer">02. Variety Detail</button>
+    <button onclick="loadScreen('03-build-box.html', this)" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20 cursor-pointer">03. Build Your Crate</button>
+    <button onclick="loadScreen('04-harvest-book.html', this)" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20 cursor-pointer">04. Harvest Book</button>
+    <button onclick="loadScreen('05-checkout.html', this)" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20 cursor-pointer">05. Checkout & UPI</button>
+    <button onclick="loadScreen('06-order-tracking.html', this)" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20 cursor-pointer">06. Order Tracker</button>
+    <button onclick="loadScreen('07-admin-payouts.html', this)" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20 cursor-pointer">07. Admin & Bank Payouts</button>
+  </nav>
+
+  <main class="flex-1 flex items-center justify-center p-4">
+    <div class="w-full max-w-[406px] h-[780px] rounded-[40px] border-[8px] border-stone-800 bg-white shadow-2xl overflow-hidden">
+      <iframe id="screen-frame" src="/designs/01-home.html" class="w-full h-full border-0"></iframe>
+    </div>
+  </main>
+
+  <script>
+    function loadScreen(file, btn) {
+      document.getElementById("screen-frame").src = "/designs/" + file;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.className = "tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20 cursor-pointer";
+      });
+      btn.className = "tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FFB703] text-[#1C0A0E] cursor-pointer";
+    }
+  </script>
+</body>
+</html>

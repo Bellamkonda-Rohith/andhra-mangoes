@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suvarna Orchards — Interactive Mobile-First Preview</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .perspective-1200 { perspective: 1200px; }
+    .preserve-3d { transform-style: preserve-3d; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 20s linear infinite;
+    }
+    .platter-ring {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .book-flip {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <!-- Top Preview Bar -->
+  <div class="sticky top-0 z-40 bg-[var(--card)] border-b border-[var(--border)] px-4 py-2.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+      <span class="text-xs font-semibold">Suvarna Orchards — Interactive Preview</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button id="btn-mobile" onclick="setMode('mobile')" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-stone-950 cursor-pointer">
+        Mobile (390px)
+      </button>
+      <button id="btn-full" onclick="setMode('full')" class="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
+        Full Width
+      </button>
+    </div>
+  </div>
+
+  <!-- Preview Viewport Container -->
+  <div class="py-4 px-2 sm:px-6 flex justify-center">
+    <div id="app-frame" class="w-full max-w-[390px] rounded-[36px] border-[8px] border-stone-900 shadow-2xl overflow-hidden bg-[#FAF6EE] text-[#1C0A0E] transition-all duration-300 relative">
+
+      <!-- Sticky App Header -->
+      <header class="sticky top-0 z-30 bg-[#6E1423]/95 backdrop-blur text-[#FAF6EE] px-4 h-14 flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="font-black tracking-wider text-lg text-[#FFB703]">SUVARNA</span>
+          <span class="text-[10px] font-mono uppercase text-white/70">AP Farms</span>
+        </div>
+        <button onclick="toggleCart(true)" class="bg-[#FFB703] text-[#1C0A0E] font-bold text-xs px-3.5 py-1.5 rounded-full cursor-pointer">
+          Crate (<span id="header-count">0</span>)
+        </button>
+      </header>
+
+      <!-- 1. 3D Rotating Orchard Platter Hero -->
+      <section class="bg-gradient-to-b from-[#6E1423] via-[#530E1A] to-[#2B070E] text-[#FAF6EE] px-4 pt-6 pb-8 text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#FFB703] font-mono text-[10px] uppercase tracking-widest mb-3">
+          <span id="hero-origin">Nuzvid & Kurnool • GI-Tagged</span>
+        </div>
+        <h1 id="hero-name" class="text-4xl font-black uppercase tracking-tight leading-none">Banganapalle</h1>
+        <p id="hero-telugu" class="text-xs font-mono text-[#FFB703] mt-1">బంగినపల్లి • 19.5° Brix</p>
+        <p id="hero-tagline" class="text-xs text-[#FAF6EE]/80 mt-2 max-w-xs mx-auto">
+          The Golden King of Andhra — zero fiber, pure satin pulp.
+        </p>
+
+        <!-- Floating Callouts -->
+        <div id="hero-notes" class="mt-4 flex flex-wrap justify-center gap-1.5"></div>
+
+        <!-- Rotating Platter -->
+        <div class="relative mx-auto my-6 w-[250px] h-[250px] flex items-center justify-center">
+          <div class="absolute -top-2.5 z-20 px-2.5 py-0.5 rounded-full bg-[#FFB703] text-[#1C0A0E] font-mono text-[10px] font-bold uppercase shadow">
+            In Spotlight
+          </div>
+          <div id="platter-ring" class="platter-ring relative w-full h-full rounded-full bg-gradient-to-br from-[#F3E5CE] via-[#E5C9A3] to-[#C29B6C] border-4 border-[#8C5A3C]/50 shadow-2xl flex items-center justify-center">
+            <div class="w-16 h-16 rounded-full bg-[#6E1423]/10 border border-[#6E1423]/25 flex flex-col items-center justify-center">
+              <span class="text-[10px] font-black text-[#6E1423]">ANDHRA</span>
+              <span class="text-[8px] font-mono text-[#6E1423]/75">NATURAL</span>
+            </div>
+            <div id="orbit-items" class="absolute inset-0"></div>
+          </div>
+        </div>
+
+        <!-- Controls & CTA -->
+        <div class="flex items-center justify-center gap-2 mt-2">
+          <button onclick="prevMango()" class="w-9 h-9 rounded-full border border-white/25 bg-black/25 text-white flex items-center justify-center cursor-pointer">◀</button>
+          <button onclick="addActiveMango()" class="bg-[#FFB703] hover:bg-[#F59E0B] text-[#1C0A0E] font-bold text-xs px-5 py-2.5 rounded-full shadow-lg cursor-pointer">
+            Add 3KG Box — ₹<span id="hero-price">749</span>
+          </button>
+          <button onclick="nextMango()" class="w-9 h-9 rounded-full border border-white/25 bg-black/25 text-white flex items-center justify-center cursor-pointer">▶</button>
+        </div>
+
+        <!-- Variety Quick Pills -->
+        <div id="variety-pills" class="mt-5 flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </section>
+
+      <!-- Kinetic Marquee -->
+      <div class="bg-[#FFB703] text-[#1C0A0E] py-2 overflow-hidden border-y-2 border-[#1C0A0E]">
+        <div class="animate-marquee font-black text-sm tracking-wider uppercase whitespace-nowrap">
+          <span class="mx-4">100% CARBIDE-FREE</span> •
+          <span class="mx-4">PADDY-STRAW RIPENED</span> •
+          <span class="mx-4">NUZVID & ULAVAPADU</span> •
+          <span class="mx-4">24-HR AP DISPATCH</span> •
+          <span class="mx-4">100% CARBIDE-FREE</span> •
+          <span class="mx-4">PADDY-STRAW RIPENED</span> •
+          <span class="mx-4">NUZVID & ULAVAPADU</span> •
+          <span class="mx-4">24-HR AP DISPATCH</span> •
+        </div>
+      </div>
+
+      <!-- 2. Build Your Own Mango Box -->
+      <section class="p-4 bg-[#FAF6EE]">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-[#6E1423] font-bold">Custom Orchard Crate</span>
+        <h2 class="text-2xl font-black uppercase leading-tight mt-0.5">Build Your Own Box</h2>
+        <div class="mt-3 bg-[#6E1423] text-[#FAF6EE] rounded-2xl p-4 shadow-lg">
+          <div class="flex items-center justify-between text-xs font-mono mb-2">
+            <span class="text-[#FFB703]">LIVE CRATE (<span id="crate-kg">3</span> KG)</span>
+            <span id="crate-ripeness" onclick="toggleRipeness()" class="px-2 py-0.5 rounded-full bg-white/15 cursor-pointer">Eat Today ↻</span>
+          </div>
+          <div id="crate-list" class="space-y-2 my-3"></div>
+          <div class="pt-3 border-t border-white/15 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] font-mono text-white/60">CRATE TOTAL</div>
+              <div class="text-2xl font-black text-[#FFB703]">₹<span id="crate-total">832</span></div>
+            </div>
+            <button onclick="addCustomCrate()" class="bg-[#FFB703] text-[#1C0A0E] font-bold text-xs px-4 py-2.5 rounded-full cursor-pointer">
+              Order This Box
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 3D Page-Flip Harvest Book -->
+      <section class="p-4 bg-[#1C0A0E] text-[#FAF6EE]">
+        <div class="text-center mb-3">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-[#FFB703]">Open The Harvest Book</span>
+          <h2 class="text-2xl font-black uppercase">Andhra Orchard Guide</h2>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar mb-3" id="book-tabs"></div>
+        <div class="perspective-1200">
+          <div id="book-page" class="book-flip bg-[#FAF6EE] text-[#1C0A0E] rounded-2xl overflow-hidden border-2 border-[#8C5A3C]/40 shadow-xl">
+            <div class="bg-[#6E1423] text-[#FAF6EE] p-4">
+              <span id="book-num" class="font-mono text-[10px] text-[#FFB703]">CHAPTER 01</span>
+              <h3 id="book-title" class="text-xl font-black uppercase mt-0.5">The Royal Varieties</h3>
+              <p id="book-sub" class="text-xs text-white/80 mt-1"></p>
+            </div>
+            <div id="book-items" class="p-4 space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-[#6E1423] text-[#FAF6EE] p-5 text-center">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-[#FFB703]">Nuzvid, Andhra Pradesh</p>
+        <h3 class="text-2xl font-black uppercase mt-1">Taste The Sunshine</h3>
+        <p class="text-[11px] text-white/70 mt-1">100% Carbide-Free • Direct Farm Dispatch</p>
+      </footer>
+
+      <!-- Cart Drawer Modal inside Frame -->
+      <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-2">
+        <div class="w-full max-w-[380px] bg-[#FAF6EE] text-[#1C0A0E] rounded-3xl overflow-hidden shadow-2xl">
+          <div class="bg-[#6E1423] text-[#FAF6EE] p-4 flex items-center justify-between">
+            <span class="font-black text-base">YOUR MANGO CRATE</span>
+            <button onclick="toggleCart(false)" class="text-white/80 text-sm font-bold cursor-pointer">✕</button>
+          </div>
+          <div id="cart-body" class="p-4 space-y-2.5 max-h-[300px] overflow-y-auto text-xs"></div>
+          <div class="p-4 border-t border-black/10 bg-white flex items-center justify-between">
+            <div>
+              <div class="text-[10px] font-mono text-black/50">TOTAL</div>
+              <div class="text-xl font-black text-[#6E1423]">₹<span id="cart-total">0</span></div>
+            </div>
+            <button onclick="confirmDemoOrder()" class="bg-[#FFB703] text-[#1C0A0E] font-bold text-xs px-4 py-2.5 rounded-full cursor-pointer">
+              Confirm Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MANGOES = [
+      {
+        id: "banganapalle",
+        name: "Banganapalle",
+        telugu: "బంగినపల్లి",
+        origin: "Nuzvid & Kurnool • GI-Tagged",
+        brix: "19.5° Brix",
+        price: 749,
+        color: "#F59E0B",
+        blush: "#EA580C",
+        tagline: "The Golden King of Andhra — zero fiber, pure satin pulp.",
+        notes: ["19.5° Brix Honeyed", "100% Fiberless", "Paddy-Straw Ripened"]
+      },
+      {
+        id: "alphonso",
+        name: "Ulavapadu Alphonso",
+        telugu: "ఉలవపాడు అల్ఫోన్సో",
+        origin: "Prakasam Coast, AP",
+        brix: "21.0° Brix",
+        price: 999,
+        color: "#EA580C",
+        blush: "#DC2626",
+        tagline: "Saffron-orange coastal nectar with unforgettable aroma.",
+        notes: ["21.0° Brix Saffron", "Floral Musk Aroma", "Coastal Red Loam"]
+      },
+      {
+        id: "rasalu",
+        name: "Chinna Rasalu",
+        telugu: "చిన్న రసాలు",
+        origin: "Nuzvid, Krishna Dist.",
+        brix: "22.5° Brix",
+        price: 849,
+        color: "#EAB308",
+        blush: "#F97316",
+        tagline: "Pure liquid sunshine — squeeze & sip straight from the peel.",
+        notes: ["22.5° Brix Nectar", "Squeeze & Sip", "Morning Dew Picked"]
+      },
+      {
+        id: "suvarnarekha",
+        name: "Suvarnarekha",
+        telugu: "సువర్ణరేఖ",
+        origin: "Vizag & Anakapalli",
+        brix: "18.0° Brix",
+        price: 699,
+        color: "#F97316",
+        blush: "#991B1B",
+        tagline: "Crimson-blushed cheeks with a bright, zesty-sweet snap.",
+        notes: ["18.0° Brix Bright", "Crimson Blush", "Crisp & Refreshing"]
+      },
+      {
+        id: "kesar",
+        name: "Anantapur Kesar",
+        telugu: "అనంతపురం కేసర్",
+        origin: "Rayalaseema, AP",
+        brix: "20.5° Brix",
+        price: 799,
+        color: "#F59E0B",
+        blush: "#B45309",
+        tagline: "Deep Rayalaseema sunshine concentrated into velvety pulp.",
+        notes: ["20.5° Brix Velvet", "Deep Saffron Pulp", "Zero-Chemical"]
+      }
+    ];
+
+    const CHAPTERS = [
+      {
+        num: "01",
+        title: "The Royal Varieties",
+        sub: "Five heritage cultivars from Krishna, Prakasam & Rayalaseema",
+        items: [
+          ["Banganapalle (GI)", "Zero fiber, golden satin flesh, 19.5° Brix"],
+          ["Ulavapadu Alphonso", "Coastal saffron aroma, 21.0° Brix"],
+          ["Chinna Rasalu", "Heirloom sipping nectar, 22.5° Brix"],
+          ["Suvarnarekha", "Rosy blush, balanced sweet-tangy snap"]
+        ]
+      },
+      {
+        num: "02",
+        title: "Paddy-Straw Ripening",
+        sub: "How we ripen without a single drop of calcium carbide",
+        items: [
+          ["Tree Maturity Check", "Picked only when dry-matter hits 85%+"],
+          ["Hay-Bed Curing", "Layered in organic paddy straw for 72 hours"],
+          ["Breathable Crates", "Packed in ventilated 5-ply mango boxes"]
+        ]
+      },
+      {
+        num: "03",
+        title: "Andhra Terroir",
+        sub: "Why Andhra Pradesh grows India's sweetest mangoes",
+        items: [
+          ["Nuzvid Belt", "Alluvial Krishna basin soil for unmatched Rasalu"],
+          ["Ulavapadu Coast", "Sea-breeze mineral sands for aromatic Alphonsos"],
+          ["Anantapur Sun", "40°C summer days build natural 20°+ Brix sugar"]
+        ]
+      }
+    ];
+
+    let activeIdx = 0;
+    let bookIdx = 0;
+    let ripeness = "Eat Today";
+    const crateCounts = { banganapalle: 2, alphonso: 1, rasalu: 0, suvarnarekha: 0, kesar: 0 };
+    const cart = [];
+
+    function mangoSVG(color, blush, size = 48) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="44" fill="#FAF6EE" stroke="#C9A882" stroke-width="2"/>
+        <path d="M56 26 C68 14, 82 18, 78 29 C72 35, 62 33, 56 26 Z" fill="#2D6A4F"/>
+        <path d="M52 26 C72 23, 82 42, 75 62 C69 80, 48 84, 36 73 C26 64, 30 46, 37 35 C41 29, 46 27, 52 26 Z" fill="${color}"/>
+        <ellipse cx="46" cy="43" rx="6" ry="12" transform="rotate(-22 46 43)" fill="#fff" opacity="0.28"/>
+      </svg>`;
+    }
+
+    function renderHero() {
+      const m = MANGOES[activeIdx];
+      document.getElementById("hero-origin").textContent = m.origin;
+      document.getElementById("hero-name").textContent = m.name;
+      document.getElementById("hero-telugu").textContent = `${m.telugu} • ${m.brix}`;
+      document.getElementById("hero-tagline").textContent = m.tagline;
+      document.getElementById("hero-price").textContent = m.price;
+      document.getElementById("hero-notes").innerHTML = m.notes
+        .map(n => `<span class="px-2.5 py-1 rounded-lg bg-[#1C0A0E]/60 border border-white/15 text-[10px] font-mono">${n}</span>`)
+        .join("");
+
+      const angleStep = 360 / MANGOES.length;
+      document.getElementById("platter-ring").style.transform = `rotate(${-activeIdx * angleStep}deg)`;
+
+      document.getElementById("orbit-items").innerHTML = MANGOES.map((item, idx) => {
+        const ang = idx * angleStep - 90;
+        const sel = idx === activeIdx;
+        return `<button onclick="selectMango(${idx})" style="position:absolute;left:50%;top:50%;margin:-28px;transform:rotate(${ang}deg) translate(88px) rotate(${-ang + activeIdx * angleStep}deg) scale(${sel ? 1.28 : 0.88});transition:all 0.4s ease;" class="cursor-pointer">${mangoSVG(item.color, item.blush, 56)}</button>`;
+      }).join("");
+
+      document.getElementById("variety-pills").innerHTML = MANGOES.map((item, idx) =>
+        `<button onclick="selectMango(${idx})" class="shrink-0 px-3 py-1.5 rounded-full font-mono text-[10px] border cursor-pointer ${idx === activeIdx ? 'bg-[#FAF6EE] text-[#1C0A0E] font-bold border-[#FAF6EE]' : 'bg-black/30 text-white/80 border-white/15'}">0${idx+1}. ${item.name}</button>`
+      ).join("");
+    }
+
+    function selectMango(i) { activeIdx = i; renderHero(); }
+    function nextMango() { activeIdx = (activeIdx + 1) % MANGOES.length; renderHero(); }
+    function prevMango() { activeIdx = (activeIdx - 1 + MANGOES.length) % MANGOES.length; renderHero(); }
+
+    function renderCrate() {
+      let kg = 0, total = 0;
+      document.getElementById("crate-list").innerHTML = MANGOES.map(m => {
+        const q = crateCounts[m.id];
+        const perKg = Math.round(m.price / 3);
+        kg += q; total += q * perKg;
+        return `<div class="flex items-center justify-between bg-black/25 rounded-xl px-3 py-2 text-xs">
+          <div><div class="font-bold">${m.name}</div><div class="text-[10px] text-white/60">₹${perKg}/kg</div></div>
+          <div class="flex items-center gap-2">
+            <button onclick="updCrate('${m.id}', -1)" class="w-6 h-6 rounded-full bg-white/15 cursor-pointer">-</button>
+            <span class="font-mono font-bold w-8 text-center">${q}kg</span>
+            <button onclick="updCrate('${m.id}', 1)" class="w-6 h-6 rounded-full bg-[#FFB703] text-[#1C0A0E] font-bold cursor-pointer">+</button>
+          </div>
+        </div>`;
+      }).join("");
+      document.getElementById("crate-kg").textContent = kg;
+      document.getElementById("crate-total").textContent = total;
+    }
+
+    function updCrate(id, d) {
+      crateCounts[id] = Math.max(0, Math.min(10, crateCounts[id] + d));
+      renderCrate();
+    }
+
+    function toggleRipeness() {
+      ripeness = ripeness === "Eat Today" ? "Ripens in 3 Days" : "Eat Today";
+      document.getElementById("crate-ripeness").textContent = ripeness + " ↻";
+    }
+
+    function renderBook() {
+      const ch = CHAPTERS[bookIdx];
+      document.getElementById("book-tabs").innerHTML = CHAPTERS.map((c, idx) =>
+        `<button onclick="flipBook(${idx})" class="shrink-0 px-3 py-1.5 rounded-full font-mono text-[10px] border cursor-pointer ${idx === bookIdx ? 'bg-[#FFB703] text-[#1C0A0E] border-[#FFB703] font-bold' : 'bg-white/5 text-white/75 border-white/15'}">${c.num}. ${c.title}</button>`
+      ).join("");
+      document.getElementById("book-num").textContent = "CHAPTER " + ch.num;
+      document.getElementById("book-title").textContent = ch.title;
+      document.getElementById("book-sub").textContent = ch.sub;
+      document.getElementById("book-items").innerHTML = ch.items.map(([t, d], i) =>
+        `<div class="pb-2 border-b border-black/10 last:border-0"><div class="font-bold">0${i+1}. ${t}</div><div class="text-black/65 mt-0.5">${d}</div></div>`
+      ).join("");
+    }
+
+    function flipBook(idx) {
+      const el = document.getElementById("book-page");
+      el.style.transform = "rotateY(22deg) scale(0.96)";
+      el.style.opacity = "0.5";
+      setTimeout(() => {
+        bookIdx = idx;
+        renderBook();
+        el.style.transform = "rotateY(0deg) scale(1)";
+        el.style.opacity = "1";
+      }, 180);
+    }
+
+    function addActiveMango() {
+      const m = MANGOES[activeIdx];
+      cart.push({ title: `${m.name} (3KG Box)`, price: m.price });
+      renderCart();
+      toggleCart(true);
+    }
+
+    function addCustomCrate() {
+      const kg = Number(document.getElementById("crate-kg").textContent);
+      const total = Number(document.getElementById("crate-total").textContent);
+      if (kg < 3) { alert("Minimum 3 KG per custom crate!"); return; }
+      cart.push({ title: `Custom ${kg}KG Crate (${ripeness})`, price: total });
+      renderCart();
+      toggleCart(true);
+    }
+
+    function renderCart() {
+      document.getElementById("header-count").textContent = cart.length;
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      document.getElementById("cart-total").textContent = total;
+      document.getElementById("cart-body").innerHTML = cart.length === 0
+        ? `<p class="text-center text-black/50 py-6">Your crate is empty.</p>`
+        : cart.map((i, idx) => `<div class="p-3 bg-white rounded-xl border border-black/10 flex justify-between items-center"><div><div class="font-bold">${i.title}</div><div class="font-mono text-[#6E1423] font-bold">₹${i.price}</div></div><button onclick="cart.splice(${idx},1);renderCart()" class="text-red-600 font-bold cursor-pointer">Remove</button></div>`).join("");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cart-modal").classList.toggle("hidden", !open);
+    }
+
+    function confirmDemoOrder() {
+      if (!cart.length) return;
+      document.getElementById("cart-body").innerHTML = `<div class="py-6 text-center space-y-2"><div class="text-3xl">🥭</div><div class="font-black text-base text-[#2D6A4F]">HARVEST RESERVED!</div><p class="text-black/70">Your Andhra mango crate is queued for morning harvest sorting.</p></div>`;
+      cart.length = 0;
+      document.getElementById("header-count").textContent = "0";
+      document.getElementById("cart-total").textContent = "0";
+    }
+
+    function setMode(mode) {
+      const frame = document.getElementById("app-frame");
+      const bm = document.getElementById("btn-mobile");
+      const bf = document.getElementById("btn-full");
+      if (mode === "mobile") {
+        frame.className = "w-full max-w-[390px] rounded-[36px] border-[8px] border-stone-900 shadow-2xl overflow-hidden bg-[#FAF6EE] text-[#1C0A0E] transition-all duration-300 relative";
+        bm.className = "px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-stone-950 cursor-pointer";
+        bf.className = "px-3 py-1 rounded-full text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer";
+      } else {
+        frame.className = "w-full max-w-4xl rounded-2xl border border-[var(--border)] shadow-xl overflow-hidden bg-[#FAF6EE] text-[#1C0A0E] transition-all duration-300 relative";
+        bf.className = "px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-stone-950 cursor-pointer";
+        bm.className = "px-3 py-1 rounded-full text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer";
+      }
+    }
+
+    renderHero();
+    renderCrate();
+    renderBook();
+    renderCart();
+  </script>
+</body>
+</html>

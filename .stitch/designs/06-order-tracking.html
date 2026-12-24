@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Confirmed — Suvarna Orchards</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#beffdc",
+            "inverse-on-surface": "#9f9d96",
+            "on-error": "#ffffff",
+            "surface": "#fffbff",
+            "surface-container-low": "#fdf9f0",
+            "surface-bright": "#fffbff",
+            "on-tertiary-fixed": "#105239",
+            "error-dim": "#b92902",
+            "on-secondary-fixed-variant": "#724700",
+            "on-primary-container": "#5a0316",
+            "secondary-container": "#ffc885",
+            "surface-container-high": "#f1eee4",
+            "inverse-primary": "#ff838c",
+            "error-container": "#f95630",
+            "tertiary-fixed": "#beffdc",
+            "tertiary-dim": "#256348",
+            "primary-dim": "#9a3541",
+            "on-background": "#393833",
+            "secondary": "#8d5900",
+            "surface-container": "#f7f3ea",
+            "on-primary-fixed": "#220004",
+            "tertiary-fixed-dim": "#b1f0ce",
+            "surface-dim": "#e6e2d8",
+            "secondary-dim": "#7d4e00",
+            "outline": "#83807a",
+            "surface-variant": "#ece8de",
+            "on-primary": "#ffffff",
+            "on-surface": "#393833",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#bcb9b2",
+            "surface-tint": "#a9414c",
+            "primary": "#a9414c",
+            "error": "#be2d06",
+            "on-surface-variant": "#66645e",
+            "inverse-surface": "#0f0e0a",
+            "background": "#fffbff",
+            "on-secondary-container": "#663f00",
+            "primary-fixed-dim": "#ee7680",
+            "on-tertiary-fixed-variant": "#336f54",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#ece8de",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#4c2e00",
+            "primary-container": "#ff838c",
+            "primary-fixed": "#ff838c",
+            "on-error-container": "#520c00",
+            "tertiary": "#336f54",
+            "secondary-fixed-dim": "#ffb554",
+            "secondary-fixed": "#ffc885",
+            "on-primary-fixed-variant": "#670e1e",
+            "on-tertiary-container": "#27654a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Bebas Neue"
+            ],
+            "display": [
+              "Bebas Neue"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.92); opacity: 0.7; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    .animate-pulse-ring {
+      animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-40 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-xl mx-auto">
+<button aria-label="Back to Home" class="flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-200" onclick="history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-xl font-headline tracking-wider text-on-surface font-bold">ORDER CONFIRMED</h1>
+<a aria-label="Home" class="flex items-center justify-center w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+</a>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-xl mx-auto px-4 pt-5 pb-12 space-y-6">
+<!-- 1. Success Banner -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container-low p-6 shadow-sm">
+<div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-tertiary-container/40 blur-2xl pointer-events-none"></div>
+<div class="relative flex flex-col items-center text-center space-y-3">
+<div class="w-14 h-14 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="space-y-1">
+<h2 class="font-headline text-4xl tracking-wide text-on-surface">Harvest Reserved!</h2>
+<p class="font-label text-xs text-on-surface-variant tracking-wider">Order ID: <span class="text-on-surface font-semibold">#SUV-2026-8412</span></p>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-tertiary-container/70 text-on-tertiary-container font-label text-xs font-medium">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>₹1,581 Paid via UPI</span>
+</div>
+</div>
+</section>
+<!-- 2. 5-Step Harvest-to-Doorstep Timeline -->
+<section class="rounded-xl bg-surface-container-lowest p-5 shadow-sm">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h3 class="font-headline text-2xl tracking-wide text-on-surface">Harvest-to-Doorstep</h3>
+<p class="text-xs text-on-surface-variant">Live orchard &amp; ripening tracker</p>
+</div>
+<span class="font-label text-xs px-2.5 py-1 rounded-full bg-secondary-container/60 text-on-secondary-container font-medium">Step 3 of 5</span>
+</div>
+<div class="relative pl-1">
+<!-- Step 1: Completed -->
+<div class="relative flex gap-4 pb-6">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="w-0.5 flex-1 bg-tertiary/40 mt-1"></div>
+</div>
+<div class="pt-1">
+<p class="text-sm font-semibold text-on-surface">Order Confirmed &amp; Paid</p>
+<p class="font-label text-xs text-on-surface-variant mt-0.5">Completed • Today, 06:14 AM</p>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="relative flex gap-4 pb-6">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div class="w-0.5 flex-1 bg-tertiary/40 mt-1"></div>
+</div>
+<div class="pt-1">
+<p class="text-sm font-semibold text-on-surface">Dawn Picked in Nuzvid Orchard</p>
+<p class="font-label text-xs text-on-surface-variant mt-0.5">Completed • Today, 07:30 AM</p>
+</div>
+</div>
+<!-- Step 3: Active (Highlighted) -->
+<div class="relative flex gap-4 pb-6">
+<div class="flex flex-col items-center">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-8 h-8 rounded-full bg-secondary-container animate-pulse-ring"></span>
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 z-10 shadow-sm">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+</div>
+</div>
+<div class="w-0.5 flex-1 bg-outline-variant/40 mt-1"></div>
+</div>
+<div class="flex-1 rounded-lg bg-secondary-container/30 p-3 -mt-1">
+<div class="flex items-center justify-between gap-2">
+<p class="text-sm font-bold text-on-secondary-fixed">Paddy-Straw Curing (72-Hr Natural Ripening)</p>
+<span class="font-label text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-secondary text-on-secondary shrink-0">Active</span>
+</div>
+<p class="text-xs text-on-secondary-fixed-variant mt-1">Zero carbide. Slow-ripening in breathable golden paddy straw for peak aroma.</p>
+</div>
+</div>
+<!-- Step 4: Pending -->
+<div class="relative flex gap-4 pb-6">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-base">inventory_2</span>
+</div>
+<div class="w-0.5 flex-1 bg-outline-variant/40 mt-1"></div>
+</div>
+<div class="pt-1">
+<p class="text-sm font-medium text-on-surface-variant">Packed in 5-Ply Breathable Crate</p>
+<p class="font-label text-xs text-outline mt-0.5">Pending</p>
+</div>
+</div>
+<!-- Step 5: Pending -->
+<div class="relative flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-base">local_shipping</span>
+</div>
+</div>
+<div class="pt-1">
+<p class="text-sm font-medium text-on-surface-variant">Out for Express Delivery</p>
+<p class="font-label text-xs text-outline mt-0.5">Pending</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. WhatsApp & Receipt Actions -->
+<section class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 rounded-xl bg-tertiary text-on-tertiary px-4 py-3.5 text-sm font-semibold shadow-sm hover:bg-tertiary-dim active:scale-95 transition-all duration-200" onclick="showToast('WhatsApp updates enabled for #SUV-2026-8412')">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span>Get Updates on WhatsApp</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-xl bg-surface-container-low text-on-surface border border-outline-variant px-4 py-3.5 text-sm font-semibold hover:bg-surface-container active:scale-95 transition-all duration-200" onclick="showToast('Downloading GST Invoice (#SUV-2026-8412)...')">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Download GST Invoice</span>
+</button>
+</section>
+<!-- 4. Farm Batch Provenance Card -->
+<section class="rounded-xl bg-surface-container p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+<h3 class="font-headline text-2xl tracking-wide text-on-surface">Farm Batch Provenance</h3>
+</div>
+<span class="font-label text-xs px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface font-medium">#AP-NUZ-042</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="rounded-lg bg-surface-container-lowest p-3">
+<p class="font-label text-[11px] text-on-surface-variant">Orchard Location</p>
+<p class="text-sm font-semibold text-on-surface mt-0.5">Nuzvid, Eluru District, AP</p>
+</div>
+<div class="rounded-lg bg-surface-container-lowest p-3">
+<p class="font-label text-[11px] text-on-surface-variant">Harvest Batch</p>
+<p class="text-sm font-semibold text-on-surface mt-0.5">#AP-NUZ-042</p>
+</div>
+</div>
+<div class="rounded-lg bg-secondary-container/25 p-3.5 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">tips_and_updates</span>
+<div>
+<p class="text-xs font-bold text-on-secondary-fixed">Ripeness Guide</p>
+<p class="text-xs text-on-secondary-fixed-variant mt-0.5 leading-relaxed">Store in a cool, dry place away from direct sunlight. Enjoy when fragrant at the stem and slightly yielding to gentle thumb pressure.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 rounded-full bg-inverse-surface text-surface px-4 py-2.5 text-xs font-medium shadow-lg" id="toast">
+<span class="material-symbols-outlined text-sm text-tertiary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span id="toast-message"></span>
+</div>
+<script>
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+  </script>
+</body></html>

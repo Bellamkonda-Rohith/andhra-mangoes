@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Orchard Harvest Book — Suvarna Orchards</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#fdf9f0",
+            "secondary-fixed": "#ffc885",
+            "tertiary-fixed-dim": "#b1f0ce",
+            "surface-dim": "#e6e2d8",
+            "on-tertiary-container": "#27654a",
+            "inverse-on-surface": "#9f9d96",
+            "on-surface-variant": "#66645e",
+            "on-primary-fixed-variant": "#670e1e",
+            "tertiary-dim": "#256348",
+            "secondary-fixed-dim": "#ffb554",
+            "error-dim": "#b92902",
+            "on-surface": "#393833",
+            "inverse-primary": "#ff838c",
+            "primary-container": "#ff838c",
+            "primary-dim": "#9a3541",
+            "surface-bright": "#fffbff",
+            "on-primary-container": "#5a0316",
+            "secondary-container": "#ffc885",
+            "surface-container-highest": "#ece8de",
+            "surface-container-high": "#f1eee4",
+            "secondary": "#8d5900",
+            "primary": "#a9414c",
+            "surface-container": "#f7f3ea",
+            "secondary-dim": "#7d4e00",
+            "on-tertiary-fixed": "#105239",
+            "on-error": "#ffffff",
+            "outline": "#83807a",
+            "on-primary-fixed": "#220004",
+            "on-secondary": "#ffffff",
+            "tertiary": "#336f54",
+            "on-primary": "#ffffff",
+            "on-background": "#393833",
+            "primary-fixed": "#ff838c",
+            "primary-fixed-dim": "#ee7680",
+            "surface-tint": "#a9414c",
+            "on-secondary-fixed": "#4c2e00",
+            "error": "#be2d06",
+            "on-secondary-fixed-variant": "#724700",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed": "#beffdc",
+            "background": "#fffbff",
+            "on-error-container": "#520c00",
+            "inverse-surface": "#0f0e0a",
+            "on-tertiary": "#ffffff",
+            "error-container": "#f95630",
+            "tertiary-container": "#beffdc",
+            "outline-variant": "#bcb9b2",
+            "surface-variant": "#ece8de",
+            "on-secondary-container": "#663f00",
+            "surface": "#fffbff",
+            "on-tertiary-fixed-variant": "#336f54"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Bebas Neue"
+            ],
+            "display": [
+              "Bebas Neue"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .book-spine-shadow {
+      background: linear-gradient(90deg, rgba(57,56,51,0) 0%, rgba(57,56,51,0.06) 46%, rgba(57,56,51,0.14) 50%, rgba(57,56,51,0.06) 54%, rgba(57,56,51,0) 100%);
+    }
+    .book-page-transition {
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased min-h-screen flex flex-col">
+<!-- 1. Header -->
+<header class="sticky top-0 w-full z-40 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-5xl mx-auto">
+<button aria-label="Go back" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="text-xl md:text-2xl font-headline tracking-wider text-on-surface font-bold">
+        Orchard Harvest Book
+      </h1>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label text-xs font-semibold active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-lg">shopping_bag</span>
+<span>Crate</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-5xl mx-auto px-4 pt-4 pb-28 flex flex-col gap-5">
+<!-- 2. Chapter Selector Pills -->
+<section aria-label="Chapters" class="w-full">
+<div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1" id="chapter-pills">
+<button class="chapter-pill shrink-0 px-4 py-2 rounded-full font-label text-xs font-medium bg-surface-container text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all duration-200" data-chapter="1" type="button">
+          01. Royal Varieties
+        </button>
+<button class="chapter-pill shrink-0 px-4 py-2 rounded-full font-label text-xs font-semibold bg-primary text-on-primary shadow-sm active:scale-95 transition-all duration-200" data-chapter="2" type="button">
+          02. Paddy-Straw Ripening
+        </button>
+<button class="chapter-pill shrink-0 px-4 py-2 rounded-full font-label text-xs font-medium bg-surface-container text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all duration-200" data-chapter="3" type="button">
+          03. Andhra Terroir
+        </button>
+<button class="chapter-pill shrink-0 px-4 py-2 rounded-full font-label text-xs font-medium bg-surface-container text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all duration-200" data-chapter="4" type="button">
+          04. Recipes
+        </button>
+</div>
+</section>
+<!-- 3. 3D Open Book Card -->
+<section aria-label="Harvest Book Spread" class="relative w-full">
+<!-- Subtle stacked page edge effect underneath -->
+<div class="absolute -bottom-1.5 inset-x-3 h-4 bg-surface-container-high rounded-b-xl shadow-sm -z-10"></div>
+<div class="absolute -bottom-3 inset-x-6 h-4 bg-surface-container-highest rounded-b-xl -z-20"></div>
+<article class="book-page-transition relative bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-2" id="book-spread">
+<!-- Central Spine Divider / Crease (Desktop vertical, Mobile subtle horizontal) -->
+<div class="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 book-spine-shadow z-20"></div>
+<!-- Left Page: Chapter Cover & Orchard Photography -->
+<div class="p-5 md:p-7 bg-surface-container-low flex flex-col justify-between gap-5 relative">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label text-[11px] uppercase tracking-widest text-secondary font-semibold" id="book-edition">
+                Suvarna Orchards • Field Guide
+              </span>
+<span class="font-label text-[11px] px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold" id="book-chapter-tag">
+                Ch. 02
+              </span>
+</div>
+<h2 class="font-headline text-3xl md:text-4xl tracking-wide text-on-surface leading-none" id="book-title">
+              Chapter 02 — Paddy-Straw Ripening
+            </h2>
+<!-- Natural Leaf Guarantee Badge -->
+<div class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-tertiary-container/70 text-on-tertiary-container w-fit">
+<span class="material-symbols-outlined text-lg shrink-0" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-label text-[11px] font-semibold leading-tight">
+                100% Carbide-Free • Direct from 3rd-Generation Andhra Orchards
+              </span>
+</div>
+</div>
+<!-- Editorial Mango / Paddy-Straw Imagery -->
+<div class="relative rounded-xl overflow-hidden shadow-md aspect-[4/3] bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Warm sunlit editorial photograph of golden Banganapalle mangoes nestled gently inside fresh golden paddy straw beds in a traditional Andhra Pradesh orchard, soft morning light filtering through mango leaves, warm cream and rich crimson-amber tones, tactile organic harvest aesthetic." id="book-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDJmiGyiEK9HQl6XSkrGk0G4jkncahbIcZOvhDjMp2EochLZF6Xk-_AoE-AbRN1WJREdq2KQi21ZOTk0ZN1AcpmgVLUGF5-F_ZBJ38Q8pwr6XNHOl1O2Htq7RN5FfaYq7zOcvbJ79QuE663GODUnpbHduYWg51Yxz0o3mDPtdcKwrJ4BRXDzJZdz3N65mAJefBSNitBCAaf1zz9CV23GUp-chG6XxdPBKyUl8mRoyzE7UieeNgoEEIpgkGC-2sdwg"/>
+<div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/30 to-transparent">
+<p class="font-label text-[11px] text-surface-bright tracking-wide" id="book-caption">
+                Fig 2.1 — Sun-warmed hay beds at our Nuzvid grove
+              </p>
+</div>
+</div>
+</div>
+<!-- Mobile Spine Crease -->
+<div class="md:hidden h-3 w-full bg-gradient-to-b from-surface-dim/60 via-surface-container-low to-surface-container-lowest"></div>
+<!-- Right Page: Numbered Editorial Steps -->
+<div class="p-5 md:p-7 bg-surface-container-lowest flex flex-col justify-between gap-5">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-label text-[11px] tracking-widest text-on-surface-variant font-semibold">
+                HARVEST PROTOCOL
+              </span>
+<span class="material-symbols-outlined text-primary text-lg">verified</span>
+</div>
+<div class="flex flex-col gap-4" id="book-steps">
+<!-- Step 01 -->
+<div class="flex items-start gap-3.5 p-3 rounded-xl bg-surface-container-low">
+<span class="font-headline text-2xl text-primary leading-none pt-0.5">01.</span>
+<div>
+<h3 class="font-headline text-xl tracking-wide text-on-surface leading-tight">
+                    01. Tree Maturity Check
+                  </h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                    Each fruit is hand-inspected for natural shoulder fullness and sap-drop before leaving the branch.
+                  </p>
+</div>
+</div>
+<!-- Step 02 -->
+<div class="flex items-start gap-3.5 p-3 rounded-xl bg-surface-container-low">
+<span class="font-headline text-2xl text-primary leading-none pt-0.5">02.</span>
+<div>
+<h3 class="font-headline text-xl tracking-wide text-on-surface leading-tight">
+                    02. Gentle Washing
+                  </h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                    Rinsed in cool spring water to remove natural tree latex while preserving the protective bloom.
+                  </p>
+</div>
+</div>
+<!-- Step 03 -->
+<div class="flex items-start gap-3.5 p-3 rounded-xl bg-surface-container-low">
+<span class="font-headline text-2xl text-primary leading-none pt-0.5">03.</span>
+<div>
+<h3 class="font-headline text-xl tracking-wide text-on-surface leading-tight">
+                    03. Hay-Bed Curing
+                  </h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                    Layered in dry, aromatic paddy straw for 72 hours so natural warmth develops deep honeyed sweetness.
+                  </p>
+</div>
+</div>
+<!-- Step 04 -->
+<div class="flex items-start gap-3.5 p-3 rounded-xl bg-surface-container-low">
+<span class="font-headline text-2xl text-primary leading-none pt-0.5">04.</span>
+<div>
+<h3 class="font-headline text-xl tracking-wide text-on-surface leading-tight">
+                    04. Breathable Crates
+                  </h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                    Packed in ventilated, plastic-free wood-wool crates for direct doorstep arrival at peak aroma.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Editorial footnote -->
+<div class="pt-3 flex items-center justify-between text-on-surface-variant font-label text-[11px]">
+<span>Nuzvid • Andhra Pradesh</span>
+<span>Harvest Season 2025</span>
+</div>
+</div>
+</article>
+</section>
+<!-- 4. Page Turn Controls -->
+<section aria-label="Page Turn Controls" class="flex items-center justify-center gap-6 py-1">
+<button aria-label="Previous chapter" class="w-11 h-11 rounded-full bg-surface-container-lowest shadow-md flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-200" id="prev-page-btn" type="button">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<span class="font-label text-xs font-semibold text-on-surface-variant tracking-wider" id="page-indicator">
+        Page 2 of 4
+      </span>
+<button aria-label="Next chapter" class="w-11 h-11 rounded-full bg-surface-container-lowest shadow-md flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-200" id="next-page-btn" type="button">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</section>
+</main>
+<!-- 5. Bottom Quick CTA -->
+<div class="fixed bottom-0 inset-x-0 z-40 bg-surface-container-low/90 backdrop-blur-md px-4 py-3 shadow-lg">
+<div class="max-w-5xl mx-auto">
+<button class="w-full py-3.5 px-6 rounded-full bg-on-primary-fixed-variant hover:bg-primary text-on-primary font-headline text-xl tracking-wider flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all duration-200" type="button">
+<span>Build Your Crate</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+    const chapters = {
+      1: {
+        tag: "Ch. 01",
+        title: "Chapter 01 — Royal Varieties",
+        caption: "Fig 1.1 — Heritage Banganapalle & Kesar harvests",
+        steps: [
+          { num: "01.", title: "01. Banganapalle Gold", desc: "Thin-skinned, fiberless, and prized for its rich, honeyed nectar." },
+          { num: "02.", title: "02. Kesar Saffron", desc: "Vibrant saffron pulp with an unmistakable floral orchard aroma." },
+          { num: "03.", title: "03. Himayat Royal", desc: "Rare heirloom variety with velvety texture and balanced acidity." },
+          { num: "04.", title: "04. Rasalu Juicy", desc: "Traditional Andhra sipping mango bursting with sweet, bright juice." }
+        ]
+      },
+      2: {
+        tag: "Ch. 02",
+        title: "Chapter 02 — Paddy-Straw Ripening",
+        caption: "Fig 2.1 — Sun-warmed hay beds at our Nuzvid grove",
+        steps: [
+          { num: "01.", title: "01. Tree Maturity Check", desc: "Each fruit is hand-inspected for natural shoulder fullness and sap-drop before leaving the branch." },
+          { num: "02.", title: "02. Gentle Washing", desc: "Rinsed in cool spring water to remove natural tree latex while preserving the protective bloom." },
+          { num: "03.", title: "03. Hay-Bed Curing", desc: "Layered in dry, aromatic paddy straw for 72 hours so natural warmth develops deep honeyed sweetness." },
+          { num: "04.", title: "04. Breathable Crates", desc: "Packed in ventilated, plastic-free wood-wool crates for direct doorstep arrival at peak aroma." }
+        ]
+      },
+      3: {
+        tag: "Ch. 03",
+        title: "Chapter 03 — Andhra Terroir",
+        caption: "Fig 3.1 — Red laterite soil & Krishna delta breeze",
+        steps: [
+          { num: "01.", title: "01. Red Laterite Soil", desc: "Mineral-rich earth that imparts deep amber color and complex flavor." },
+          { num: "02.", title: "02. Coastal Winds", desc: "Gentle Bay of Bengal breezes keep canopy temperatures balanced." },
+          { num: "03.", title: "03. Zero Synthetic Sprays", desc: "Neem-cake compost and beneficial pollinators protect every grove." },
+          { num: "04.", title: "04. 3rd-Gen Stewardship", desc: "70+ years of family pruning and rainwater harvesting wisdom." }
+        ]
+      },
+      4: {
+        tag: "Ch. 04",
+        title: "Chapter 04 — Recipes",
+        caption: "Fig 4.1 — Orchard-to-table summer rituals",
+        steps: [
+          { num: "01.", title: "01. Chilled Mango Lassi", desc: "Blended Banganapalle pulp with cultured curd and crushed cardamom." },
+          { num: "02.", title: "02. Avakaya Pickle", desc: "Sun-cured raw mango with mustard, cold-pressed sesame oil, and chili." },
+          { num: "03.", title: "03. Mamidi Tandra", desc: "Traditional sun-dried mango leather layered with organic jaggery." },
+          { num: "04.", title: "04. Saffron Sorbet", desc: "Pureed Kesar mangoes churned with a hint of lime zest." }
+        ]
+      }
+    };
+
+    let currentChapter = 2;
+
+    const pills = document.querySelectorAll('.chapter-pill');
+    const bookSpread = document.getElementById('book-spread');
+    const bookTag = document.getElementById('book-chapter-tag');
+    const bookTitle = document.getElementById('book-title');
+    const bookCaption = document.getElementById('book-caption');
+    const bookSteps = document.getElementById('book-steps');
+    const pageIndicator = document.getElementById('page-indicator');
+    const prevBtn = document.getElementById('prev-page-btn');
+    const nextBtn = document.getElementById('next-page-btn');
+
+    function renderChapter(num) {
+      currentChapter = num;
+      const data = chapters[num];
+
+      bookSpread.style.opacity = '0.4';
+      bookSpread.style.transform = 'translateY(4px)';
+
+      setTimeout(() => {
+        bookTag.textContent = data.tag;
+        bookTitle.textContent = data.title;
+        bookCaption.textContent = data.caption;
+        pageIndicator.textContent = `Page ${num} of 4`;
+
+        bookSteps.innerHTML = data.steps.map(step => `
+          <div class="flex items-start gap-3.5 p-3 rounded-xl bg-surface-container-low">
+            <span class="font-headline text-2xl text-primary leading-none pt-0.5">${step.num}</span>
+            <div>
+              <h3 class="font-headline text-xl tracking-wide text-on-surface leading-tight">${step.title}</h3>
+              <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">${step.desc}</p>
+            </div>
+          </div>
+        `).join('');
+
+        pills.forEach(pill => {
+          const pillNum = Number(pill.dataset.chapter);
+          if (pillNum === num) {
+            pill.className = "chapter-pill shrink-0 px-4 py-2 rounded-full font-label text-xs font-semibold bg-primary text-on-primary shadow-sm active:scale-95 transition-all duration-200";
+            pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } else {
+            pill.className = "chapter-pill shrink-0 px-4 py-2 rounded-full font-label text-xs font-medium bg-surface-container text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all duration-200";
+          }
+        });
+
+        bookSpread.style.opacity = '1';
+        bookSpread.style.transform = 'translateY(0)';
+      }, 140);
+    }
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => renderChapter(Number(pill.dataset.chapter)));
+    });
+
+    prevBtn.addEventListener('click', () => {
+      const prev = currentChapter > 1 ? currentChapter - 1 : 4;
+      renderChapter(prev);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const next = currentChapter < 4 ? currentChapter + 1 : 1;
+      renderChapter(next);
+    });
+  </script>
+</body></html>

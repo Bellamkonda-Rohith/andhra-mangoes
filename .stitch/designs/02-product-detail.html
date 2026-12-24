@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ulavapadu Alphonso — Suvarna Orchards</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#0f0e0a",
+            "primary-dim": "#9a3541",
+            "secondary-container": "#ffc885",
+            "surface-dim": "#e6e2d8",
+            "on-primary-fixed": "#220004",
+            "primary-fixed": "#ff838c",
+            "secondary-fixed": "#ffc885",
+            "surface-container": "#f7f3ea",
+            "error": "#be2d06",
+            "on-surface-variant": "#66645e",
+            "on-background": "#393833",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#663f00",
+            "on-surface": "#393833",
+            "secondary-fixed-dim": "#ffb554",
+            "tertiary-fixed": "#beffdc",
+            "on-tertiary-fixed": "#105239",
+            "background": "#fffbff",
+            "primary-container": "#ff838c",
+            "tertiary": "#336f54",
+            "error-dim": "#b92902",
+            "surface-tint": "#a9414c",
+            "inverse-primary": "#ff838c",
+            "tertiary-container": "#beffdc",
+            "on-secondary-fixed": "#4c2e00",
+            "surface-variant": "#ece8de",
+            "tertiary-fixed-dim": "#b1f0ce",
+            "on-error": "#ffffff",
+            "outline": "#83807a",
+            "inverse-on-surface": "#9f9d96",
+            "primary-fixed-dim": "#ee7680",
+            "outline-variant": "#bcb9b2",
+            "surface-container-high": "#f1eee4",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#520c00",
+            "error-container": "#f95630",
+            "primary": "#a9414c",
+            "secondary-dim": "#7d4e00",
+            "secondary": "#8d5900",
+            "on-secondary-fixed-variant": "#724700",
+            "surface-bright": "#fffbff",
+            "surface-container-highest": "#ece8de",
+            "tertiary-dim": "#256348",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#670e1e",
+            "on-primary-container": "#5a0316",
+            "on-secondary": "#ffffff",
+            "surface": "#fffbff",
+            "surface-container-low": "#fdf9f0",
+            "on-tertiary-fixed-variant": "#336f54",
+            "on-tertiary-container": "#27654a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Bebas Neue"
+            ],
+            "display": [
+              "Bebas Neue"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @keyframes gentle-spin {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.03) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .spin-preview {
+      animation: gentle-spin 1.8s ease-in-out infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body antialiased pb-28">
+<!-- 1. Top Bar -->
+<header class="sticky top-0 w-full z-40 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-2xl mx-auto">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-xl font-headline tracking-wider text-on-surface font-bold">Ulavapadu Alphonso</h1>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Share product" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+<button aria-label="View Crate" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label text-xs font-semibold bg-primary text-on-primary rounded-full min-w-[20px] h-5 px-1.5 flex items-center justify-center" id="crate-count">2</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-2xl mx-auto px-4 pt-4 space-y-6">
+<!-- 2. Interactive 360° Mango Showcase -->
+<section aria-label="Product Showcase">
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-surface-container shadow-sm group">
+<img alt="Ulavapadu Alphonso Mango Platter" class="w-full h-full object-cover transition-transform duration-500" data-alt="A studio-lit overhead editorial photograph of ripe golden-saffron Ulavapadu Alphonso mangoes arranged on a handcrafted ceramic platter with fresh green mango leaves and organic paddy straw. Soft, high-key natural daylight illuminates the scene against a warm cream linen surface, highlighting the rich amber skin and dewy freshness. The aesthetic is modern, artisanal, and light-mode, featuring warm cream, deep crimson, and lush emerald accents." id="hero-mango-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfmHimch0Df6-wdLgDnJmpiilneme_UZqKshu1yzfEt7OBy9bJeoPLv4JP1PeO45SJf7OJ5Yfc8i7kn0LJGYYNWvU7kHJxhCavjysrI21xm2DtNNJzxeNJ6YYL2Hmr1n1E_HyVRouwxWDiP7La450OFC5ec3Je5km5QkvNuXMIs9rD3Cj8xPeKQYJnbupWMc4AlNSDn6evEiV1gif5uzuYRsQaZr1PO0DH1Me9l3uwMlE5IWylSz93iA1eYz38hQI"/>
+<!-- Top-left GI-Tagged Coastal Reserve Pill -->
+<div class="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-tertiary-container/95 backdrop-blur-sm text-on-tertiary-container shadow-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label text-[11px] font-semibold tracking-tight">GI-Tagged Coastal Reserve</span>
+</div>
+<!-- Bottom-right 360° View Badge -->
+<button class="absolute bottom-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/90 backdrop-blur-md text-on-surface shadow-md hover:bg-surface active:scale-95 transition-all duration-200" id="btn-360" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="360">360</span>
+<span class="font-label text-xs font-semibold">360° View</span>
+</button>
+</div>
+</section>
+<!-- 3. Product Header & Brix Meter -->
+<section class="space-y-4">
+<div class="space-y-1.5">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span class="font-label text-xs font-medium tracking-wide">Prakasam Coast, Andhra Pradesh</span>
+</div>
+<h2 class="font-headline text-4xl tracking-wide text-on-surface leading-none">Ulavapadu Alphonso</h2>
+<div class="flex items-center gap-2 pt-1">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body text-sm font-bold text-on-surface">4.9</span>
+</div>
+<span class="text-on-surface-variant text-sm">•</span>
+<span class="font-body text-sm text-on-surface-variant">from 240 families</span>
+</div>
+</div>
+<!-- Brix Sweetness Meter -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40 space-y-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="water_drop">water_drop</span>
+<span class="font-label text-xs font-semibold text-on-surface">Brix Sweetness Meter</span>
+</div>
+<span class="font-label text-xs font-bold px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">21.0° Brix</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-secondary-fixed-dim via-secondary to-primary w-[88%]"></div>
+</div>
+<div class="flex justify-between font-label text-[10px] text-on-surface-variant">
+<span>14° Standard</span>
+<span>18° Sweet</span>
+<span class="text-primary font-semibold">21°+ Peak Nectar</span>
+</div>
+</div>
+</section>
+<!-- 4. Weight & Ripeness Selectors -->
+<section class="space-y-5">
+<!-- Pack Weight -->
+<div class="space-y-2.5">
+<h3 class="font-label text-xs font-semibold text-on-surface-variant tracking-wide">Select Pack Weight</h3>
+<div class="grid grid-cols-2 gap-3" id="weight-selector">
+<button class="weight-card text-left p-3.5 rounded-xl border-2 border-primary bg-surface-container-lowest shadow-sm transition-all duration-200 active:scale-95" data-price="999" data-weight="3 KG" type="button">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body text-sm font-bold text-on-surface">3 KG Box</span>
+<span class="w-4 h-4 rounded-full border-4 border-primary bg-surface"></span>
+</div>
+<p class="font-label text-base font-bold text-primary">₹999</p>
+<p class="font-body text-[11px] text-on-surface-variant mt-0.5">8–10 handpicked mangoes</p>
+</button>
+<button class="weight-card text-left p-3.5 rounded-xl border border-outline-variant/60 bg-surface-container-low hover:bg-surface-container transition-all duration-200 active:scale-95" data-price="1,599" data-weight="5 KG" type="button">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body text-sm font-bold text-on-surface">5 KG Family Crate</span>
+<span class="w-4 h-4 rounded-full border border-outline bg-surface"></span>
+</div>
+<p class="font-label text-base font-bold text-on-surface">₹1,599</p>
+<p class="font-body text-[11px] text-on-surface-variant mt-0.5">14–16 handpicked mangoes</p>
+</button>
+</div>
+</div>
+<!-- Ripeness Preference -->
+<div class="space-y-2.5">
+<h3 class="font-label text-xs font-semibold text-on-surface-variant tracking-wide">Ripeness Preference</h3>
+<div class="grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-surface-container" id="ripeness-toggle">
+<button class="ripeness-btn py-2.5 px-3 rounded-lg bg-surface-container-lowest text-on-surface shadow-sm font-body text-xs font-semibold transition-all duration-200 active:scale-95" type="button">
+            Eat Today — Ready Ripe
+          </button>
+<button class="ripeness-btn py-2.5 px-3 rounded-lg text-on-surface-variant hover:text-on-surface font-body text-xs font-medium transition-all duration-200 active:scale-95" type="button">
+            Ripens in 3 Days — Travel Safe
+          </button>
+</div>
+</div>
+</section>
+<!-- 5. Harvest Batch & Story Card -->
+<section class="space-y-4">
+<div class="p-4 rounded-xl bg-surface-container border border-outline-variant/30 space-y-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="eco">eco</span>
+</div>
+<div class="space-y-1">
+<span class="font-label text-[11px] font-semibold text-tertiary">Orchard Provenance</span>
+<p class="font-body text-sm font-semibold text-on-surface leading-snug">
+              Picked: Dawn Harvest Batch • Cured in Organic Paddy Straw • Zero Calcium Carbide
+            </p>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/30 space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label text-xs font-semibold text-on-surface">Verified Family Reviews</span>
+<span class="font-label text-[11px] text-primary font-medium">240 Reviews</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body text-xs font-bold text-on-surface">Ananya R. • Hyderabad</span>
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label text-[11px] font-bold">5.0</span>
+</div>
+</div>
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">
+              "The aroma filled our entire kitchen the moment we opened the paddy-straw crate. Deep saffron pulp and zero fiber."
+            </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 6. Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(57,56,51,0.08)]">
+<div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label text-[11px] text-on-surface-variant">Total</span>
+<span class="font-label text-base font-bold text-on-surface" id="sticky-price-summary">₹999 / 3 KG</span>
+</div>
+<button class="flex-1 max-w-[240px] py-3.5 px-6 rounded-full bg-primary hover:bg-primary-dim text-on-primary font-body text-sm font-bold shadow-md active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" id="add-to-crate-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="shopping_bag">shopping_bag</span>
+<span id="cta-text">Add to Mango Crate</span>
+</button>
+</div>
+</div>
+<script>
+    // Weight selector interactivity
+    const weightCards = document.querySelectorAll('.weight-card');
+    const stickyPriceSummary = document.getElementById('sticky-price-summary');
+
+    weightCards.forEach(card => {
+      card.addEventListener('click', () => {
+        weightCards.forEach(c => {
+          c.classList.remove('border-2', 'border-primary', 'bg-surface-container-lowest', 'shadow-sm');
+          c.classList.add('border', 'border-outline-variant/60', 'bg-surface-container-low');
+          const radio = c.querySelector('span.rounded-full');
+          radio.className = 'w-4 h-4 rounded-full border border-outline bg-surface';
+          const price = c.querySelector('p.font-label');
+          price.classList.remove('text-primary');
+          price.classList.add('text-on-surface');
+        });
+
+        card.classList.remove('border', 'border-outline-variant/60', 'bg-surface-container-low');
+        card.classList.add('border-2', 'border-primary', 'bg-surface-container-lowest', 'shadow-sm');
+        const radio = card.querySelector('span.rounded-full');
+        radio.className = 'w-4 h-4 rounded-full border-4 border-primary bg-surface';
+        const price = card.querySelector('p.font-label');
+        price.classList.remove('text-on-surface');
+        price.classList.add('text-primary');
+
+        const selectedWeight = card.getAttribute('data-weight');
+        const selectedPrice = card.getAttribute('data-price');
+        stickyPriceSummary.textContent = `₹${selectedPrice} / ${selectedWeight}`;
+      });
+    });
+
+    // Ripeness toggle interactivity
+    const ripenessBtns = document.querySelectorAll('.ripeness-btn');
+    ripenessBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        ripenessBtns.forEach(b => {
+          b.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+          b.classList.add('text-on-surface-variant', 'font-medium');
+        });
+        btn.classList.remove('text-on-surface-variant', 'font-medium');
+        btn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+      });
+    });
+
+    // Add to Mango Crate interactivity
+    const addToCrateBtn = document.getElementById('add-to-crate-btn');
+    const crateCount = document.getElementById('crate-count');
+    const ctaText = document.getElementById('cta-text');
+
+    addToCrateBtn.addEventListener('click', () => {
+      const current = parseInt(crateCount.textContent, 10) || 0;
+      crateCount.textContent = current + 1;
+      crateCount.classList.add('scale-125');
+      setTimeout(() => crateCount.classList.remove('scale-125'), 200);
+
+      const originalText = ctaText.textContent;
+      ctaText.textContent = 'Added to Crate';
+      setTimeout(() => {
+        ctaText.textContent = originalText;
+      }, 1400);
+    });
+
+    // 360 View toggle
+    const btn360 = document.getElementById('btn-360');
+    const heroImg = document.getElementById('hero-mango-img');
+    let isSpinning = false;
+    btn360.addEventListener('click', () => {
+      isSpinning = !isSpinning;
+      if (isSpinning) {
+        heroImg.classList.add('spin-preview');
+      } else {
+        heroImg.classList.remove('spin-preview');
+      }
+    });
+  </script>
+</body></html>
